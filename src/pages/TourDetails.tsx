@@ -1,12 +1,150 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
-  Clock, Users, Star, MapPin, Calendar, Shield, Camera, 
-  Coffee, Leaf, Mountain, ArrowLeft, Check, Phone, Mail, Send 
+  Clock, Users, Star, MapPin, ArrowLeft, Check, Phone, Mail, Send 
 } from 'lucide-react';
+import { useTours } from '../context/TourContext';
+
+type TourItineraryItem = {
+  time: string;
+  activity: string;
+  description: string;
+};
+
+type TourDifficultyDetails = {
+  level: string;
+  fitness: string;
+  terrain: string;
+  elevation: string;
+};
+
+const parseStringList = (value: string | string[] | undefined, fallback: string[]) => {
+  if (Array.isArray(value)) {
+    return value;
+  }
+
+  if (typeof value === 'string' && value.trim()) {
+    return value.split(/\s*[|,]\s*/).map((item) => item.trim()).filter(Boolean);
+  }
+
+  return fallback;
+};
+
+const parseItinerary = (
+  value: string | unknown[] | undefined,
+  fallback: TourItineraryItem[]
+) => {
+  if (Array.isArray(value)) {
+    return value as TourItineraryItem[];
+  }
+
+  if (typeof value === 'string' && value.trim()) {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) {
+        return parsed as TourItineraryItem[];
+      }
+    } catch (error) {
+      const items = value.split(/\s*,\s*/).map((item) => {
+        const match = item.match(/^(.+?)\s+-\s+(.+?):\s*(.+)$/);
+        if (!match) {
+          return null;
+        }
+
+        return {
+          time: match[1],
+          activity: match[2],
+          description: match[3],
+        };
+      }).filter((item): item is TourItineraryItem => item !== null);
+
+      if (items.length > 0) {
+        return items;
+      }
+
+      console.error('Invalid itinerary data in tour spreadsheet:', error);
+    }
+  }
+
+  return fallback;
+};
+
+const parseDifficultyDetails = (
+  value: string | Record<string, string> | undefined,
+  fallback: TourDifficultyDetails
+) => {
+  if (value && typeof value === 'object') {
+    return {
+      level: value.level || fallback.level,
+      fitness: value.fitness || fallback.fitness,
+      terrain: value.terrain || fallback.terrain,
+      elevation: value.elevation || fallback.elevation,
+    };
+  }
+
+  if (typeof value === 'string' && value.trim()) {
+    try {
+      const parsed = JSON.parse(value) as Partial<TourDifficultyDetails>;
+      return {
+        level: parsed.level || fallback.level,
+        fitness: parsed.fitness || fallback.fitness,
+        terrain: parsed.terrain || fallback.terrain,
+        elevation: parsed.elevation || fallback.elevation,
+      };
+    } catch (error) {
+      const details = Object.fromEntries(
+        value.split(/\s*;\s*/).map((item) => {
+          const separatorIndex = item.indexOf(':');
+          return separatorIndex === -1
+            ? ['', '']
+            : [item.slice(0, separatorIndex).trim(), item.slice(separatorIndex + 1).trim()];
+        }).filter(([key]) => key)
+      );
+
+      if (Object.keys(details).length > 0) {
+        return {
+          level: details.level || fallback.level,
+          fitness: details.fitness || fallback.fitness,
+          terrain: details.terrain || fallback.terrain,
+          elevation: details.elevation || fallback.elevation,
+        };
+      }
+
+      console.error('Invalid difficulty_details data in tour spreadsheet:', error);
+    }
+  }
+
+  return fallback;
+};
+
+const toNumber = (value: number | string | undefined, fallback: number) => {
+  if (typeof value === 'number') {
+    return value;
+  }
+
+  if (typeof value === 'string' && value.trim()) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+
+  return fallback;
+};
+
+const formatPrice = (value: string | number | undefined) => {
+  if (typeof value === 'number') {
+    return `$${value}`;
+  }
+
+  if (typeof value === 'string' && value.trim()) {
+    return value.trim().startsWith('$') ? value.trim() : `$${value.trim()}`;
+  }
+
+  return '$0';
+};
 
 const TourDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { tours: spreadsheetTours, loading } = useTours();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -226,7 +364,7 @@ const TourDetails: React.FC = () => {
       // Replace this URL with your Google Apps Script web app URL
       const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6k_STSNcKQSsNFEe38OjV_rI72PfTs6cECGbdNwV1sXCDTJJqZ31dxi3x5xtkxe4T/exec';
       
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
+      await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors', // Required for Google Apps Script
         headers: {
@@ -269,8 +407,10 @@ const TourDetails: React.FC = () => {
   };
 
   // Calculate total cost based on group size and discount
-  const calculateTotalCost = (basePrice: string, groupSize: string) => {
-    const price = parseInt(basePrice.replace('$', ''));
+  const calculateTotalCost = (basePrice: string | number, groupSize: string) => {
+    const price = typeof basePrice === 'number'
+      ? basePrice
+      : Number.parseInt(basePrice.replace('$', ''), 10);
     let numPeople = 0;
     let discount = 0;
 
@@ -308,7 +448,7 @@ const TourDetails: React.FC = () => {
   };
 
   // Complete tour data for all tours
-  const tours = {
+  const fallbackTours = {
     '1': {
       id: 1,
       name: "Idalgashinna",
@@ -865,9 +1005,18 @@ const TourDetails: React.FC = () => {
     }
   };
 
-  const tour = tours[id as keyof typeof tours];
+  const fallbackTour = fallbackTours[id as keyof typeof fallbackTours];
+  const spreadsheetTour = spreadsheetTours.find((item) => String(item.id) === id);
 
-  if (!tour) {
+  if (loading && !spreadsheetTour) {
+    return (
+      <div style={{ paddingTop: '80px', textAlign: 'center', padding: '4rem 2rem' }}>
+        <h1>Loading tour...</h1>
+      </div>
+    );
+  }
+
+  if (!spreadsheetTour && !fallbackTour) {
     return (
       <div style={{ paddingTop: '80px', textAlign: 'center', padding: '4rem 2rem' }}>
         <h1>Tour Not Found</h1>
@@ -878,6 +1027,39 @@ const TourDetails: React.FC = () => {
       </div>
     );
   }
+
+  const tour = {
+    id: spreadsheetTour?.id ?? fallbackTour?.id ?? id,
+    name: spreadsheetTour?.name || fallbackTour?.name || 'Tour',
+    duration: spreadsheetTour?.duration || fallbackTour?.duration || '',
+    difficulty: spreadsheetTour?.difficulty || fallbackTour?.difficulty || '',
+    price: formatPrice(spreadsheetTour?.price ?? fallbackTour?.price),
+    originalPrice: spreadsheetTour?.originalPrice !== undefined
+      ? formatPrice(spreadsheetTour.originalPrice)
+      : fallbackTour?.originalPrice !== undefined
+        ? formatPrice(fallbackTour.originalPrice)
+        : undefined,
+    image: spreadsheetTour?.image || fallbackTour?.image || '',
+    gallery: parseStringList(spreadsheetTour?.gallery, fallbackTour?.gallery || []),
+    rating: toNumber(spreadsheetTour?.rating, fallbackTour?.rating || 0),
+    reviews: toNumber(spreadsheetTour?.reviews, fallbackTour?.reviews || 0),
+    maxPeople: toNumber(spreadsheetTour?.maxPeople, fallbackTour?.maxPeople || 0),
+    location: spreadsheetTour?.location || fallbackTour?.location || '',
+    description: spreadsheetTour?.description || fallbackTour?.description || '',
+    highlights: parseStringList(spreadsheetTour?.highlights, fallbackTour?.highlights || []),
+    includes: parseStringList(spreadsheetTour?.includes, fallbackTour?.includes || []),
+    itinerary: parseItinerary(spreadsheetTour?.itinerary, fallbackTour?.itinerary || []),
+    whatToBring: parseStringList(spreadsheetTour?.whatToBring, fallbackTour?.whatToBring || []),
+    difficulty_details: parseDifficultyDetails(
+      spreadsheetTour?.difficulty_details,
+      fallbackTour?.difficulty_details || {
+        level: '',
+        fitness: '',
+        terrain: '',
+        elevation: '',
+      }
+    ),
+  };
 
   // Calculate pricing based on selected group size
   const pricingInfo = formData.groupSize ? calculateTotalCost(tour.price, formData.groupSize) : null;
@@ -923,7 +1105,9 @@ const TourDetails: React.FC = () => {
             </div>
             <div className="stat" style={{ textAlign: 'center' }}>
               <Users size={20} style={{ marginBottom: '0.5rem' }} />
-              <span className="stat-label" style={{ display: 'block', fontSize: '1rem' }}>Max 4 people</span>
+              <span className="stat-label" style={{ display: 'block', fontSize: '1rem' }}>
+                Max {tour.maxPeople || 4} people
+              </span>
             </div>
             <div className="stat" style={{ textAlign: 'center' }}>
               <MapPin size={20} style={{ marginBottom: '0.5rem' }} />

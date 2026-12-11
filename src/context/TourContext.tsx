@@ -8,26 +8,26 @@ import React, {
   ReactNode,
 } from 'react';
 
-interface Tour {
+export interface Tour {
   id: string;
   name: string;
   category: string;
   duration: string;
   difficulty: string;
-  price: string;
-  originalPrice?: string;
+  price: string | number;
+  originalPrice?: string | number;
   image: string;
-  gallery?: string;
-  rating?: number;
-  reviews?: number;
-  maxPeople?: number;
+  gallery?: string | string[];
+  rating?: number | string;
+  reviews?: number | string;
+  maxPeople?: number | string;
   location: string;
   description: string;
-  highlights?: string;
-  includes?: string;
-  itinerary?: string;
-  whatToBring?: string;
-  difficulty_details?: string;
+  highlights?: string | string[];
+  includes?: string | string[];
+  itinerary?: string | unknown[];
+  whatToBring?: string | string[];
+  difficulty_details?: string | Record<string, string>;
   most_popular?: string;
 }
 
