@@ -56,6 +56,32 @@ interface TourProviderProps {
 const TOURS_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbw6k_STSNcKQSsNFEe38OjV_rI72PfTs6cECGbdNwV1sXCDTJJqZ31dxi3x5xtkxe4T/exec';
 
+const normalizeTour = (value: unknown, index: number): Tour => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error(`Tour at index ${index} is not an object`);
+  }
+
+  const row = value as Record<string, unknown>;
+  const idKey = Object.keys(row).find((key) => key.trim().toLowerCase() === 'id');
+  const rawId = idKey ? row[idKey] : row[''];
+  const id = rawId === undefined || rawId === null || rawId === ''
+    ? String(index + 1)
+    : String(rawId);
+
+  return {
+    ...row,
+    id,
+    name: String(row.name ?? ''),
+    category: String(row.category ?? ''),
+    duration: String(row.duration ?? ''),
+    difficulty: String(row.difficulty ?? ''),
+    price: row.price as string | number,
+    image: String(row.image ?? ''),
+    location: String(row.location ?? ''),
+    description: String(row.description ?? ''),
+  } as Tour;
+};
+
 export const TourProvider: React.FC<TourProviderProps> = ({ children }) => {
   const [tours, setTours] = useState<Tour[]>(
    () => {
@@ -95,7 +121,7 @@ export const TourProvider: React.FC<TourProviderProps> = ({ children }) => {
         throw new Error('Data is not an array');
       }
 
-      const fetchedTours = data as Tour[];
+      const fetchedTours = data.map(normalizeTour);
       setTours(fetchedTours);
       sessionStorage.setItem("tours", JSON.stringify(fetchedTours));
       // Filter popular tours
