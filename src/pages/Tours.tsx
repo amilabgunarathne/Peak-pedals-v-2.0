@@ -1,8 +1,8 @@
-import React, { useState, useEffect,useMemo  } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPersonBiking } from '@fortawesome/free-solid-svg-icons';
-import { MapPin, Clock, Users, Star, Leaf, Camera, Mountain, Coffee, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Clock, Users, Leaf, Camera, Mountain } from 'lucide-react';
 import { useTours } from '../context/TourContext';
 
 // interface Tour {
@@ -32,7 +32,7 @@ const Tours: React.FC = () => {
 	// const [loading, setLoading] = useState(true);
 
 
-	const { tours, loading, error } = useTours();
+	const { tours, loading } = useTours();
   const shortTours = useMemo(
     () => tours.filter((tour) => tour.category?.toLowerCase() === "short"),
     [tours]
@@ -68,49 +68,6 @@ const Tours: React.FC = () => {
 
 		return () => observer.disconnect();
 	}, [shortTours.length, picnicTours.length]);
-
-	useEffect(() => {
-		// Animation on scroll
-		const observerOptions = {
-			threshold: 0.1,
-			rootMargin: '0px 0px -50px 0px'
-		};
-
-// 		fetch('https://script.google.com/macros/s/AKfycbw6k_STSNcKQSsNFEe38OjV_rI72PfTs6cECGbdNwV1sXCDTJJqZ31dxi3x5xtkxe4T/exec')
-// 			.then(res => res.json())
-// 			.then(data => {
-// 				console.log("Tours:", data);
-
-// 				data.forEach((tour: any, i: number) => {
-// 					console.log(`Tour ${i}:`, {
-// 						id: tour.id,
-// 						name: tour.name,
-// 						category: tour.category
-// 					});
-// 				});
-// 				const short = data.filter((tour: any) => tour.category === "short");
-// 				const picnic = data.filter((tour: any) => tour.category === "picnic" || tour.category === "picnics");
-
-
-// 				console.log("Short tours (filtered):", short);
-// 				console.log("Picnic tours (filtered):", picnic);
-
-// 				setShortTours(short);
-// 				  setPicnicTours(picnic);
-// 				 setLoading(false);
-   
-// 			})
-// 			.catch(err => {
-// 				console.error(err);
-// setLoading(false);
-
-
-// 			}
-		
-		
-// 		);
-			
-	}, []);
 
 	useEffect(() => {
 		// runs after cards render
