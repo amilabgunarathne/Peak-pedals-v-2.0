@@ -1,7 +1,10 @@
 {
   "routes": [
+
+
+
     {
-      "src": "/(.*)",
+      "src": "/((?!.*\\.).*)",
       "has": [
         {
           "type": "host",
@@ -11,7 +14,7 @@
       "dest": "/maintenance.html"
     },
     {
-      "src": "/(.*)",
+      "src": "/((?!.*\\.).*)",
       "has": [
         {
           "type": "host",
@@ -20,6 +23,9 @@
       ],
       "dest": "/maintenance.html"
     },
+
+
+
     {
       "src": "/(.*)",
       "dest": "/index.html"
