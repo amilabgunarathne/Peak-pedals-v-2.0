@@ -1,34 +1,28 @@
 {
-  "rewrites": [
-
-
-  {
-      "source": "/(.*)",
+  "routes": [
+    {
+      "src": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "peakpedals.com"
         }
       ],
-      "destination": "/maintenance.html"
+      "dest": "/maintenance.html"
     },
     {
-      "source": "/(.*)",
+      "src": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.peakpedals.com"
         }
       ],
-      "destination": "/maintenance.html"
+      "dest": "/maintenance.html"
     },
-
-
-
-
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ]
 }
