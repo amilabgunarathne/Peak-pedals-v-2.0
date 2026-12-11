@@ -17,12 +17,11 @@
       "has": [
         {
           "type": "host",
-          "value": "https://peakpedals.com"
+          "value": "www.peakpedals.com"
         }
       ],
       "destination": "/maintenance.html"
     },
-
 
 
 
