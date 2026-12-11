@@ -28,7 +28,8 @@ const Contact: React.FC = () => {
       icon: <MapPin className="contact-icon" />,
       title: "Visit Us",
       details: [
-        "Bandarawela Town Center",
+        "40/8, Dharmapala Mawatha",
+        "Bandarawela",
         "Badulla District, Uva Province",
         "Sri Lanka"
       ]
@@ -37,8 +38,8 @@ const Contact: React.FC = () => {
       icon: <Phone className="contact-icon" />,
       title: "Call Us",
       details: [
-        "+94 77 123 4567",
-        "+94 71 987 6543",
+        "+94 71 740 1012",
+     
         "WhatsApp Available"
       ]
     },
@@ -46,9 +47,7 @@ const Contact: React.FC = () => {
       icon: <Mail className="contact-icon" />,
       title: "Email Us",
       details: [
-        "info@hillcountryebikes.lk",
-        "bookings@hillcountryebikes.lk",
-        "support@hillcountryebikes.lk"
+        "peakpedals3@gmail.com"
       ]
     },
     {
@@ -56,7 +55,7 @@ const Contact: React.FC = () => {
       title: "Operating Hours",
       details: [
         "Daily: 6:00 AM - 7:00 PM",
-        "Tours start: 6:30 AM & 2:00 PM",
+        "Tours start: 8:30 AM & 2:00 PM",
         "Booking office: 8:00 AM - 6:00 PM"
       ]
     }
@@ -149,7 +148,7 @@ const Contact: React.FC = () => {
                 <MessageCircle className="whatsapp-icon" />
                 <div>
                   <h4>Quick Response via WhatsApp</h4>
-                  <p>For immediate assistance, message us on WhatsApp at <strong>+94 77 123 4567</strong></p>
+                  <p>For immediate assistance, message us on WhatsApp at <strong>+94 71 740 1012</strong></p>
                 </div>
               </div>
             </div>
@@ -159,26 +158,13 @@ const Contact: React.FC = () => {
               <h2>Get In Touch</h2>
               <p>We'd love to hear from you! Whether you have questions about our tours, need help planning your adventure, or want to make a booking, we're here to help.</p>
               
-              <div className="info-card">
-                <h3>📧 General Inquiries</h3>
-                <p>For general questions about our services, availability, or the hill country area, email us at <strong>info@hillcountryebikes.lk</strong></p>
-              </div>
-              
-              <div className="info-card">
-                <h3>📅 Booking & Reservations</h3>
-                <p>Ready to book your adventure? Contact our booking team at <strong>bookings@hillcountryebikes.lk</strong> or call <strong>+94 77 123 4567</strong></p>
-              </div>
-              
+                                    
               <div className="info-card">
                 <h3>🆘 Support & Assistance</h3>
-                <p>Need help during your tour or have concerns? Our support team is available at <strong>support@hillcountryebikes.lk</strong></p>
+                <p>Need help during your tour or have concerns? Our support team is available at <strong>peakpedals3@gmail.com</strong> or call <strong>+94 71 740 1012</strong></p>
               </div>
               
-              <div className="info-card">
-                <h3>💬 Live Chat</h3>
-                <p>For instant responses, use our WhatsApp chat service. We typically respond within minutes during business hours.</p>
-              </div>
-              
+                           
               <div className="info-card">
                 <h3>🏢 Office Visits</h3>
                 <p>Visit our office in Bandarawela town center. We're open daily from 8:00 AM to 6:00 PM. Walk-ins welcome!</p>
@@ -189,7 +175,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* Map Section */}
-      <section className="section features">
+      {/* <section className="section features">
         <div className="container">
           <div className="section-title">
             <h2 className="fade-in">Find Us in Bandarawela</h2>
@@ -200,34 +186,14 @@ const Contact: React.FC = () => {
             <div className="map-placeholder">
               <MapPin size={48} />
               <h3>Bandarawela, Sri Lanka</h3>
-              <p>Hill Country E-Bikes Base</p>
-              <p>Coordinates: 6.8329° N, 80.9848° E</p>
+              <p>Peak Pedals</p>
+              
             </div>
           </div>
           
-          <div className="location-info">
-            <div className="location-card fade-in">
-              <h3>Getting to Bandarawela</h3>
-              <ul>
-                <li><strong>By Train:</strong> Take the scenic hill country train from Colombo (5-6 hours)</li>
-                <li><strong>By Car:</strong> Drive via A4 highway through Ratnapura (3.5-4 hours from Colombo)</li>
-                <li><strong>By Bus:</strong> Regular bus services from major cities</li>
-                <li><strong>Nearest Airport:</strong> Bandaranaike International Airport (4 hours drive)</li>
-              </ul>
-            </div>
-            
-            <div className="location-card fade-in">
-              <h3>Accommodation Nearby</h3>
-              <ul>
-                <li>Bandarawela Hotel (5 minutes walk)</li>
-                <li>Orient Hotel (3 minutes walk)</li>
-                <li>Hill Country Resort (10 minutes walk)</li>
-                <li>Various guesthouses and homestays</li>
-              </ul>
-            </div>
-          </div>
+        
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };
