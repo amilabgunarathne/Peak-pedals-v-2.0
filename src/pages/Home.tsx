@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, Users, Star, Leaf, Camera, Mountain, Coffee, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Clock, Users, Star, Leaf, Camera, Mountain, Coffee, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTours } from '../context/TourContext';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPersonBiking } from '@fortawesome/free-solid-svg-icons';
@@ -286,7 +286,7 @@ const Home: React.FC = () => {
                 <p>No popular tours available at the moment.</p>
               </div>
             ) : (
-              popularTours.map((tour, index) => (
+              popularTours.filter((tour) => tour.available).map((tour, index) => (
                 <div key={tour.id || index} className="tour-card fade-in" style={{ position: 'relative' }}>
                   {/* Most Popular Icon - Compact Design */}
                   {tour.most_popular === 'Yes' && (

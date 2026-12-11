@@ -29,6 +29,7 @@ export interface Tour {
   whatToBring?: string | string[];
   difficulty_details?: string | Record<string, string>;
   most_popular?: string;
+  available: boolean;
 }
 
 interface TourContextType {
@@ -56,6 +57,19 @@ interface TourProviderProps {
 const TOURS_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbw6k_STSNcKQSsNFEe38OjV_rI72PfTs6cECGbdNwV1sXCDTJJqZ31dxi3x5xtkxe4T/exec';
 
+const normalizeAvailability = (value: unknown) => {
+  if (typeof value === 'boolean') {
+    return value;
+  }
+
+  if (typeof value === 'number') {
+    return value === 1;
+  }
+
+  return typeof value === 'string'
+    && ['yes', 'true', '1', 'available'].includes(value.trim().toLowerCase());
+};
+
 const normalizeTour = (value: unknown, index: number): Tour => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error(`Tour at index ${index} is not an object`);
@@ -79,6 +93,7 @@ const normalizeTour = (value: unknown, index: number): Tour => {
     image: String(row.image ?? ''),
     location: String(row.location ?? ''),
     description: String(row.description ?? ''),
+    available: normalizeAvailability(row.available),
   } as Tour;
 };
 
@@ -125,7 +140,9 @@ export const TourProvider: React.FC<TourProviderProps> = ({ children }) => {
       setTours(fetchedTours);
       sessionStorage.setItem("tours", JSON.stringify(fetchedTours));
       // Filter popular tours
-      const popular = fetchedTours.filter((tour) => tour.most_popular === 'Yes');
+      const popular = fetchedTours.filter(
+        (tour) => tour.available && tour.most_popular === 'Yes'
+      );
       setPopularTours(popular);
       sessionStorage.setItem("popularTours", JSON.stringify(popular));
       hasCachedTours.current = true;

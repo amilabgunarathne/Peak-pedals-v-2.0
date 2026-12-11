@@ -5,27 +5,7 @@ import { faPersonBiking } from '@fortawesome/free-solid-svg-icons';
 import { Clock, Users, Leaf, Camera, Mountain } from 'lucide-react';
 import { useTours } from '../context/TourContext';
 
-// interface Tour {
-// 	id: string;
-// 	name: string;
-// 	category: string;
-// 	duration: string;
-// 	difficulty: string;
-// 	price: string;
-// 	originalPrice?: string;
-// 	image: string;
-// 	gallery?: string;
-// 	rating?: number;
-// 	reviews?: number;
-// 	maxPeople?: number;
-// 	location: string;
-// 	description: string;
-// 	highlights?: string;
-// 	includes?: string;
-// 	itinerary?: string;
-// 	whatToBring?: string;
-// 	difficulty_details?: string;
-// }
+
 const Tours: React.FC = () => {
 	// const [shortTours, setShortTours] = useState<Tour[]>([]);
 	// const [picnicTours, setPicnicTours] = useState<Tour[]>([]);
@@ -34,7 +14,9 @@ const Tours: React.FC = () => {
 
 	const { tours, loading } = useTours();
   const shortTours = useMemo(
-    () => tours.filter((tour) => tour.category?.toLowerCase() === "short"),
+    () => tours.filter(
+      (tour) => tour.available && tour.category?.toLowerCase() === "short"
+    ),
     [tours]
   );
 
@@ -42,8 +24,9 @@ const Tours: React.FC = () => {
     () =>
       tours.filter(
         (tour) =>
-          tour.category?.toLowerCase() === "picnic" ||
-          tour.category?.toLowerCase() === "picnics"
+          tour.available &&
+          (tour.category?.toLowerCase() === "picnic" ||
+            tour.category?.toLowerCase() === "picnics")
       ),
     [tours]
   );

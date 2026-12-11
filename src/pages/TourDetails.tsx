@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
-  Clock, Users, Star, MapPin, ArrowLeft, Check, Phone, Mail, Send 
+  Clock, Users, MapPin, ArrowLeft, Check, Phone, Mail, Send 
 } from 'lucide-react';
 import { useTours } from '../context/TourContext';
 
@@ -1014,6 +1014,18 @@ const TourDetails: React.FC = () => {
 
   const fallbackTour = fallbackTours[id as keyof typeof fallbackTours];
   const spreadsheetTour = spreadsheetTours.find((item) => String(item.id) === id);
+
+  if (spreadsheetTour && !spreadsheetTour.available) {
+    return (
+      <div style={{ paddingTop: '80px', textAlign: 'center', padding: '4rem 2rem' }}>
+        <h1>Tour Currently Unavailable</h1>
+        <p>This tour is not currently available. Please view our other escapes.</p>
+        <Link to="/tours" className="btn btn-primary">
+          View Available Tours
+        </Link>
+      </div>
+    );
+  }
 
   if (loading && !spreadsheetTour) {
     return (
