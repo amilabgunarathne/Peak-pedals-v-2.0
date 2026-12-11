@@ -49,8 +49,7 @@ const Footer: React.FC = () => {
 							<a href="#idalgashinna">Idalgashinna</a>
 							<a href="#bambaragala">Bambaragala Pathana</a>
 							<a href="#liptons-seat">Lipton's Seat</a>
-							<a href="#tea-plantation">Tea Plantation Adventure</a>
-							<a href="#picnic-tour">Scenic Picnic Tours</a>
+							
 						</div>
 					</div>
 
@@ -60,22 +59,22 @@ const Footer: React.FC = () => {
 						<div className="contact-info">
 							<div className="contact-item">
 								<MapPin size={16} />
-								<span>Haputale, Badulla District, Sri Lanka</span>
+								<span>Peak Pedals, 40/8,Bandarawela, Sri Lanka</span>
 							</div>
 							<div className="contact-item">
 								<Phone size={16} />
-								<span>+94 77 123 4567</span>
+								<span>+94 71 740 1012</span>
 							</div>
 							<div className="contact-item">
 								<Mail size={16} />
-								<span>info@peakpedals.lk</span>
+								<span>peakpedals3@gmail.com</span>
 							</div>
 						</div>
 					</div>
 				</div>
 
 				<div className="footer-bottom">
-					<p>&copy; 2024 Peak Pedals Escapes. All rights reserved. | Explore Sri Lanka's Hill Country Responsibly</p>
+					<p>&copy; 2024 Peak Pedals Escapes. All rights reserved.  | |  Explore Sri Lanka's Hill Country Responsibly</p>
 				</div>
 			</div>
 		</footer>
