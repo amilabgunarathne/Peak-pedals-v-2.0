@@ -24,7 +24,9 @@
       "dest": "/maintenance.html"
     },
 
-
+    {
+      "handle": "filesystem"
+    },
 
     {
       "src": "/(.*)",
