@@ -131,7 +131,7 @@ const Tours: React.FC = () => {
 				style={{
 					width: '100%',
 					height: '100vh',
-					backgroundImage: `url('/assets/images/cover_images/tours.jpeg')`,
+					backgroundImage: `url('/assets/images/cover_images/tea.jpg')`,
 					backgroundPosition: 'center',
 					backgroundSize: 'cover',
 					backgroundRepeat: 'no-repeat',
