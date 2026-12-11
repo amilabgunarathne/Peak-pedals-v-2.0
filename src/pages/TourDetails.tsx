@@ -1485,7 +1485,7 @@ const TourDetails: React.FC = () => {
               <h2 className="fade-in">Tour Gallery</h2>
             </div>
             
-            <div className="gallery-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+            <div className="gallery-grid">
               {tour.gallery.map((image, index) => (
                 <div key={index} className="gallery-item fade-in">
                   <img src={image} alt={`${tour.name} ${index + 1}`} />
