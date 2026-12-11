@@ -1133,7 +1133,7 @@ const TourDetails: React.FC = () => {
               <div className="tour-overview">
                 <h2>Tour Overview</h2>
                 
-                <div className="tour-meta" style={{ marginBottom: '2rem' }}>
+                {/* <div className="tour-meta" style={{ marginBottom: '2rem' }}>
                   <div className="tour-rating">
                     <div className="stars">
                       {[...Array(5)].map((_, i) => (
@@ -1146,7 +1146,7 @@ const TourDetails: React.FC = () => {
                     </div>
                     <span className="rating-text">({tour.reviews} reviews)</span>
                   </div>
-                </div>
+                </div> */}
 
                 <div className="info-card">
                   <h3>Difficulty Level</h3>
