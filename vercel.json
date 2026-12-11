@@ -3,30 +3,6 @@
 
 
 
-    {
-      "src": "/((?!.*\\.).*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "peakpedals.com"
-        }
-      ],
-      "dest": "/maintenance.html"
-    },
-    {
-      "src": "/((?!.*\\.).*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.peakpedals.com"
-        }
-      ],
-      "dest": "/maintenance.html"
-    },
-
-    {
-      "handle": "filesystem"
-    },
 
     {
       "src": "/(.*)",
