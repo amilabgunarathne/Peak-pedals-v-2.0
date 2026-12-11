@@ -83,10 +83,10 @@ html {
 
 /* Color Variables */
 :root {
-  --primary-color: #2d5016;
-  --primary-light: #4a7c2a;
-  --secondary-color: #8b4513;
-  --accent-color: #ff6b35;
+  --primary-color: #2e7d32;
+  --primary-light: #66bb6a;
+  --secondary-color: #81c784;
+  --accent-color: #4caf50;
   --dark-color: #1a1a1a;
   --light-color: #f8f9fa;
   --white: #ffffff;
@@ -108,7 +108,7 @@ html {
   backdrop-filter: blur(15px);
   z-index: 1000;
   transition: all 0.3s ease;
-  border-bottom: 1px solid rgba(45, 80, 22, 0.1);
+  border-bottom: 1px solid rgba(46, 125, 50, 0.1);
   opacity: .8;
 }
 
@@ -324,7 +324,7 @@ html {
 /* Hero Section */
 .hero {
   height: 100vh;
-  background: linear-gradient(135deg, rgba(45, 80, 22, 0.8), rgba(74, 124, 42, 0.6)),
+  background: linear-gradient(135deg, rgba(46, 125, 50, 0.8), rgba(102, 187, 106, 0.6)),
               url('https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
   background-size: cover;
   background-position: center;
@@ -451,12 +451,12 @@ html {
 .btn-primary {
   background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
   color: var(--white);
-  box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(45, 80, 22, 0.4);
+  box-shadow: 0 8px 25px rgba(46, 125, 50, 0.4);
 }
 
 .btn-secondary {
@@ -531,7 +531,7 @@ html {
   text-align: center;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .feature-card:hover {
@@ -582,7 +582,7 @@ html {
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .tour-card:hover {
@@ -700,7 +700,7 @@ html {
 
 .highlight-tag {
   display: inline-block;
-  background: rgba(45, 80, 22, 0.1);
+  background: rgba(46, 125, 50, 0.1);
   color: var(--primary-color);
   padding: 0.3rem 0.8rem;
   border-radius: 15px;
@@ -788,7 +788,7 @@ html {
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .tour-card-detailed:hover {
@@ -844,7 +844,7 @@ html {
   border-radius: 20px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .testimonial-card:hover {
@@ -969,7 +969,7 @@ html {
   border-radius: 20px;
   padding: 2.5rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .category-header {
@@ -1009,7 +1009,7 @@ html {
 
 .faq-item:hover {
   border-color: var(--primary-color);
-  box-shadow: 0 4px 15px rgba(45, 80, 22, 0.1);
+  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.1);
 }
 
 .faq-question {
@@ -1029,7 +1029,7 @@ html {
 }
 
 .faq-question:hover {
-  background: rgba(45, 80, 22, 0.05);
+  background: rgba(46, 125, 50, 0.05);
 }
 
 .faq-answer {
@@ -1119,7 +1119,7 @@ html {
   text-align: center;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .value-card:hover {
@@ -1289,7 +1289,7 @@ html {
   text-align: center;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .contact-info-card:hover {
@@ -1395,7 +1395,7 @@ html {
   border-radius: 15px;
   margin-bottom: 1.5rem;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(46, 125, 50, 0.1);
 }
 
 .info-card h3 {

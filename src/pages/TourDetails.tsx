@@ -1071,7 +1071,7 @@ const TourDetails: React.FC = () => {
         className="hero" 
         style={{ 
           height: '70vh',
-          backgroundImage: `linear-gradient(135deg, rgba(45, 80, 22, 0.7), rgba(74, 124, 42, 0.5)), url(${tour.image})`
+          backgroundImage: `linear-gradient(135deg, rgba(46, 125, 50, 0.7), rgba(102, 187, 106, 0.5)), url(${tour.image})`
         }}
       >
         <div className="hero-content">
@@ -1246,9 +1246,9 @@ const TourDetails: React.FC = () => {
                 className="info-card" 
                 id="booking-form"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(45, 80, 22, 0.05), rgba(74, 124, 42, 0.03))',
+                  background: 'linear-gradient(135deg, rgba(46, 125, 50, 0.05), rgba(102, 187, 106, 0.03))',
                   border: '3px solid var(--primary-color)',
-                  boxShadow: '0 15px 40px rgba(45, 80, 22, 0.15)',
+                  boxShadow: '0 15px 40px rgba(46, 125, 50, 0.15)',
                   position: 'relative'
                 }}
               >
@@ -1264,7 +1264,7 @@ const TourDetails: React.FC = () => {
                   borderRadius: '20px',
                   fontSize: '0.9rem',
                   fontWeight: '600',
-                  boxShadow: '0 4px 15px rgba(45, 80, 22, 0.3)'
+                  boxShadow: '0 4px 15px rgba(46, 125, 50, 0.3)'
                 }}>
                   🎯 Book Your Adventure
                 </div>
@@ -1450,7 +1450,7 @@ const TourDetails: React.FC = () => {
                       width: '100%', 
                       marginBottom: '1rem',
                       background: 'linear-gradient(135deg, var(--primary-color), var(--primary-light))',
-                      boxShadow: '0 8px 25px rgba(45, 80, 22, 0.4)',
+                      boxShadow: '0 8px 25px rgba(46, 125, 50, 0.4)',
                       fontSize: '1.1rem',
                       fontWeight: '700'
                     }}
