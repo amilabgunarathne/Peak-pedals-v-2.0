@@ -72,8 +72,8 @@ const About: React.FC = () => {
 
 	const stats = [
 		// { number: "500+", label: "Happy Travelers" },
-		{ number: "15+", label: "Scenic Routes" },
-		{ number: "5", label: "Years Experience" },
+		{ number: "5+", label: "Scenic Routes" },
+		{ number: "2+", label: "Years Experience" },
 		{ number: "100%", label: "Safety Record" }
 	];
 
@@ -151,7 +151,7 @@ environment we all lov
 						</div>
 						<div className="about-image slide-in-right">
 							<img
-								src="https://images.pexels.com/photos/1271619/pexels-photo-1271619.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop"
+								src="https://i.ibb.co/JFm1DBb9/6115902102748993229.jpg"
 								alt="Our Story"
 							/>
 						</div>
