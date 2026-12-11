@@ -44,25 +44,32 @@ const parseItinerary = (
       if (Array.isArray(parsed)) {
         return parsed as TourItineraryItem[];
       }
-    } catch (error) {
-      const items = value.split(/\s*,\s*/).map((item) => {
-        const match = item.match(/^(.+?)\s+-\s+(.+?):\s*(.+)$/);
-        if (!match) {
-          return null;
-        }
+    } catch {
+      const timePattern =
+        /\d{1,2}(?:[:.])\d{2}\s*(?:AM|PM)\s+-\s*/gi;
+      const matches = [...value.matchAll(timePattern)];
+      const items = matches.map((match, index) => {
+        const start = (match.index ?? 0) + match[0].length;
+        const end = matches[index + 1]?.index ?? value.length;
+        const content = value.slice(start, end).trim().replace(/,\s*$/, '');
+        const commaIndex = content.indexOf(',');
+        const activity = commaIndex === -1
+          ? content
+          : content.slice(0, commaIndex).trim();
+        const description = commaIndex === -1
+          ? ''
+          : content.slice(commaIndex + 1).trim();
 
         return {
-          time: match[1],
-          activity: match[2],
-          description: match[3],
+          time: match[0].replace(/\s+-\s*$/, '').replace('.', ':'),
+          activity,
+          description,
         };
-      }).filter((item): item is TourItineraryItem => item !== null);
+      }).filter((item) => item.activity);
 
       if (items.length > 0) {
         return items;
       }
-
-      console.error('Invalid itinerary data in tour spreadsheet:', error);
     }
   }
 
