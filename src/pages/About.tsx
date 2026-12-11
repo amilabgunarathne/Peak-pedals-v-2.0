@@ -71,7 +71,7 @@ const About: React.FC = () => {
 	];
 
 	const stats = [
-		{ number: "500+", label: "Happy Travelers" },
+		// { number: "500+", label: "Happy Travelers" },
 		{ number: "15+", label: "Scenic Routes" },
 		{ number: "5", label: "Years Experience" },
 		{ number: "100%", label: "Safety Record" }
@@ -127,14 +127,14 @@ const About: React.FC = () => {
 						<div className="about-text slide-in-left">
 							<h2>Our Story</h2>
 							<p>
-								Hill Country E-Bikes was born from a deep love for Sri Lanka's breathtaking
-								hill country and a desire to share its beauty with the world. Founded in 2019
-								by local guide Kasun Perera, our company started with a simple vision: to offer
+								Peak Pedals was born from a deep love for Sri Lanka's breathtaking
+								hill country and a desire to share its beauty with the world. Founded in 2024
+								, our company started with a simple vision: to offer
 								sustainable, authentic, and unforgettable escapes through the misty mountains
 								and tea plantations around Haputale.
 							</p>
 							<p>
-								Growing up in these hills, Kasun witnessed the incredible natural beauty and
+								Growing up in these hills, we witnessed the incredible natural beauty and
 								rich cultural heritage that makes this region so special. He also saw the
 								potential for tourism to support local communities while preserving the
 								environment. Electric bikes provided the perfect solution – allowing visitors
@@ -142,10 +142,11 @@ const About: React.FC = () => {
 							</p>
 							<p>
 								Today, we're proud to be one of Sri Lanka's leading eco-tourism operators,
-								offering carefully crafted experiences that showcase the best of hill country
-								culture, nature, and hospitality. Every tour we offer is designed to create
-								lasting memories while supporting local communities and protecting the
-								environment we all love.
+offering everything from refreshing 2–3 hour scenic mini picnics to full-day,
+all-inclusive guided picnics. Each carefully crafted experience showcases the best of hill country
+culture, nature, and hospitality—designed to create
+lasting memories while supporting local communities and protecting the
+environment we all lov
 							</p>
 						</div>
 						<div className="about-image slide-in-right">
@@ -183,7 +184,7 @@ const About: React.FC = () => {
 			</section>
 
 			{/* Team Section */}
-			<section className="section">
+			{/* <section className="section">
 				<div className="container">
 					<div className="section-title">
 						<h2 className="fade-in">Meet Our Team</h2>
@@ -211,7 +212,7 @@ const About: React.FC = () => {
 						))}
 					</div>
 				</div>
-			</section>
+			</section> */}
 
 			{/* Mission Section */}
 			<section className="section cta-section">
@@ -241,11 +242,11 @@ const About: React.FC = () => {
 					</div>
 
 					<div className="certifications-grid">
-						<div className="cert-card fade-in">
+						{/* <div className="cert-card fade-in">
 							<Award className="cert-icon" />
 							<h3>Sri Lanka Tourism Board</h3>
 							<p>Licensed tour operator</p>
-						</div>
+						</div> */}
 						<div className="cert-card fade-in">
 							<Shield className="cert-icon" />
 							<h3>Safety Certified</h3>
