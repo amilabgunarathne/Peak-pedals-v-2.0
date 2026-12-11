@@ -218,11 +218,11 @@ const Home: React.FC = () => {
         {/* Stats Section */}
         <div className="hero-stats fade-in">
           <div className="stat">
-            <span className="stat-number">500+</span>
+            <span className="stat-number">50+</span>
             <span className="stat-label">Happy Travelers</span>
           </div>
           <div className="stat">
-            <span className="stat-number">15+</span>
+            <span className="stat-number">5+</span>
             <span className="stat-label">Scenic Routes</span>
           </div>
           <div className="stat">
