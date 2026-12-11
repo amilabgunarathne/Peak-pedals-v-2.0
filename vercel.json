@@ -1,5 +1,22 @@
 {
   "rewrites": [
+
+    
+  {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?peakpedals\\.com"
+        }
+      ],
+      "destination": "/maintenance.html"
+    },
+
+
+
+
+
     {
       "source": "/(.*)",
       "destination": "/index.html"
