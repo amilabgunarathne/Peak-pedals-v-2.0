@@ -779,6 +779,17 @@ html {
   margin-bottom: 1.5rem;
 }
 
+.tour-price-card > div {
+  gap: 1rem;
+}
+
+.tour-price-badge {
+  position: static;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.75rem;
+}
+
 /* Gallery Grid for Tour Details */
 .gallery-grid {
   display: grid;

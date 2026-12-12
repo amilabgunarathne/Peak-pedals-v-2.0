@@ -1090,7 +1090,7 @@ const TourDetails: React.FC = () => {
         className="hero" 
         style={{ 
           height: '70vh',
-          backgroundImage: `linear-gradient(135deg, rgba(68, 217, 68, 0.7), rgba(122, 239, 119, 0.5)), url(${tour.image})`
+          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.25)), url(${tour.image})`
         }}
       >
         <div className="hero-content">
@@ -1187,7 +1187,7 @@ const TourDetails: React.FC = () => {
                       Bring more friends, save more — up to 15% off when 4 ride together!
                     </div>
                   </div>
-                  <div className="tour-badge">
+                  <div className="tour-badge tour-price-badge">
                     {tour.difficulty}
                   </div>
                 </div>
