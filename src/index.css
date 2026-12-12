@@ -743,15 +743,40 @@ html {
 .tour-overview {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 .tour-overview h2 {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--dark-color);
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.tour-itinerary-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--light-color);
+  border-radius: 10px;
+}
+
+.tour-itinerary-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.tour-itinerary-item p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-family: 'Poppins', sans-serif;
+}
+
+.tour-price-card {
   margin-bottom: 1.5rem;
-  font-family: 'Playfair Display', serif;
 }
 
 /* Gallery Grid for Tour Details */

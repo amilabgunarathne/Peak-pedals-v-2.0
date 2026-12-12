@@ -1145,15 +1145,9 @@ const TourDetails: React.FC = () => {
               <div className="tour-overview">
                 <h2>Daily Itinerary</h2>
                 <div className="info-card">
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {tour.itinerary.map((item, i) => (
-                      <div key={i} style={{ 
-                        display: 'flex', 
-                        gap: '1rem', 
-                        padding: '1rem', 
-                        background: 'var(--light-color)', 
-                        borderRadius: '10px' 
-                      }}>
+                      <div key={i} className="tour-itinerary-item">
                         <div style={{ 
                           minWidth: '80px', 
                           fontWeight: '600', 
@@ -1162,7 +1156,7 @@ const TourDetails: React.FC = () => {
                           {item.time}
                         </div>
                         <div>
-                          <h4 style={{ marginBottom: '0.5rem' }}>{item.activity}</h4>
+                          <h4>{item.activity}</h4>
                           <p style={{ margin: 0, color: 'var(--gray)' }}>{item.description}</p>
                         </div>
                       </div>
@@ -1174,6 +1168,31 @@ const TourDetails: React.FC = () => {
 
             {/* Right Column - Booking Form */}
             <div className="slide-in-right">
+              <div className="info-card tour-price-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div>
+                    <span className="price" style={{ fontSize: '2rem' }}>{tour.price}</span>
+                    {tour.originalPrice && (
+                      <span className="original-price" style={{ textDecoration: 'line-through', marginLeft: '0.5rem' }}>
+                        {tour.originalPrice}
+                      </span>
+                    )}
+                    <div className="price-label">per person</div>
+                    <div style={{ 
+                      fontSize: '0.9rem', 
+                      color: 'var(--primary-color)', 
+                      fontWeight: '600',
+                      marginTop: '0.5rem'
+                    }}>
+                      Bring more friends, save more — up to 15% off when 4 ride together!
+                    </div>
+                  </div>
+                  <div className="tour-badge">
+                    {tour.difficulty}
+                  </div>
+                </div>
+              </div>
+
               {/* Highlighted Booking Form */}
               <div 
                 className="info-card" 
@@ -1404,32 +1423,6 @@ const TourDetails: React.FC = () => {
                     </a>
                   </div>
                 </form>
-              </div>
-
-              {/* Price Card */}
-              <div className="info-card" style={{ marginTop: '2rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div>
-                    <span className="price" style={{ fontSize: '2rem' }}>{tour.price}</span>
-                    {tour.originalPrice && (
-                      <span className="original-price" style={{ textDecoration: 'line-through', marginLeft: '0.5rem' }}>
-                        {tour.originalPrice}
-                      </span>
-                    )}
-                    <div className="price-label">per person</div>
-                    <div style={{ 
-                      fontSize: '0.9rem', 
-                      color: 'var(--primary-color)', 
-                      fontWeight: '600',
-                      marginTop: '0.5rem'
-                    }}>
-                      Bring more friends, save more — up to 15% off when 4 ride together!
-                    </div>
-                  </div>
-                  <div className="tour-badge">
-                    {tour.difficulty}
-                  </div>
-                </div>
               </div>
 
               <div className="info-card">
