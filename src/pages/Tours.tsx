@@ -141,7 +141,7 @@ const Tours: React.FC = () => {
 							className="btn btn-primary btn-large"
 							onClick={() => document.getElementById('short-escapes')?.scrollIntoView({ behavior: 'smooth' })}
 						>
-							Short Escapes
+							Mini picnics
 						</button>
 						<button 
 							className="btn btn-primary btn-large"
@@ -160,7 +160,7 @@ const Tours: React.FC = () => {
 			<section id="short-escapes" className="section">
 				<div className="container">
 					<div className="section-title">
-						<h2 className="fade-in">Short Escapes</h2>
+						<h2 className="fade-in">Mini picnics</h2>
 						<p className="fade-in">
 							Quick adventures for those short on time. Explore our short
 							escapes!
@@ -259,6 +259,15 @@ const Tours: React.FC = () => {
 											<div className="tour-info">
 												<h3>{tour.name}</h3>
 												<p className="tour-description">{tour.description}</p>
+												<div className="tour-footer">
+													<div className="tour-price">
+														<span className="price">${tour.price}</span>
+														<span className="price-label">per person</span>
+													</div>
+													<Link to={`/tour/${tour.id}`} className="btn btn-primary">
+														Book Now
+													</Link>
+												</div>
 											</div>
 										</div>
 									</Link>
