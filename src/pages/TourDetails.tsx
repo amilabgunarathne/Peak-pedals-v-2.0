@@ -408,6 +408,25 @@ const TourDetails: React.FC = () => {
     return emailRegex.test(email);
   };
 
+  const getPhoneError = (value: string): string => {
+    const trimmedValue = value.trim();
+    const digitCount = trimmedValue.replace(/\D/g, '').length;
+
+    if (!trimmedValue) {
+      return 'This field is required';
+    }
+
+    if (!/^[0-9\s-]+$/.test(trimmedValue)) {
+      return 'Use digits, spaces, or hyphens only';
+    }
+
+    if (digitCount < 6 || digitCount > 15) {
+      return 'Enter a valid number with 6 to 15 digits';
+    }
+
+    return '';
+  };
+
   const validateForm = (): boolean => {
     const newErrors: {[key: string]: string} = {};
 
@@ -429,8 +448,9 @@ const TourDetails: React.FC = () => {
       newErrors.email = 'Please enter a valid email address';
     }
 
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'This field is required';
+    const phoneError = getPhoneError(formData.phone);
+    if (phoneError) {
+      newErrors.phone = phoneError;
     }
 
     if (!formData.country) {
@@ -466,11 +486,7 @@ const TourDetails: React.FC = () => {
     }
 
     if (name === 'phone') {
-      if (!value.trim()) {
-        setErrors(prev => ({ ...prev, phone: 'This field is required' }));
-      } else {
-        setErrors(prev => ({ ...prev, phone: '' }));
-      }
+      setErrors(prev => ({ ...prev, phone: getPhoneError(value) }));
     }
 
     if (name === 'groupSize') {
@@ -1426,6 +1442,8 @@ const TourDetails: React.FC = () => {
                           value={formData.phone}
                           onChange={handleInputChange}
                           placeholder="77 123 4567"
+                          inputMode="tel"
+                          maxLength={20}
                           disabled={isSubmitting || !countryPhoneCode}
                           style={{borderColor: errors.phone ? 'red' : ''}}
                         />
