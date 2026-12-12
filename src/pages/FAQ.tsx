@@ -189,7 +189,7 @@ const FAQ: React.FC = () => {
         }}></div>
         <div className="hero-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
           <h1 className="carousel-main-heading fade-in">FREQUENTLY ASKED QUESTIONS</h1>
-          <h2 className="carousel-sub-heading fade-in">Everything You Need to Know About Our E-Bike Escapes?</h2>
+          <h2 className="carousel-sub-heading fade-in">Everything You Need to Know About Our E-Bike picnics?</h2>
         </div>
       </section>
 

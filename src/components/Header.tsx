@@ -31,10 +31,18 @@ const Header: React.FC = () => {
 	return (
 		<header className={`header ${isScrolled ? 'scrolled' : ''}`}>
 			<nav className="navbar">
-				<Link to="/" className="logo" onClick={closeMenu}>
-					<img src="/assets/images/peak pedals logo.jpg" alt="Peak Pedals Escapes logo" className="logo-icon" style={{ height: '40px', width: 'auto' }} />
-					<span className="hangyaboly-text" >Peak Pedals Escapes</span>
-				</Link>
+			<Link to="/" className="logo" onClick={closeMenu}>
+    <img
+        src="/assets/images/peak pedals logo.jpg"
+        alt="Peak Pedals Escapes logo"
+        className="logo-icon"
+        style={{ height: '40px', width: 'auto' }}
+    />
+    <span className="hangyaboly-text logo-text">
+        <span className="logo-line-1">Peak Pedals</span>
+        <span className="logo-line-2">E-bike Picnics</span>
+    </span>
+</Link>
 
 				<ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
 					<li>
@@ -52,7 +60,7 @@ const Header: React.FC = () => {
 							className={isActive('/tours') ? 'active' : ''}
 							onClick={closeMenu}
 						>
-							Escapes
+							Picnics
 						</Link>
 					</li>
 					<li>

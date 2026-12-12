@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
 					<div className="footer-section">
 						<div className="footer-logo">
 							<Mountain className="logo-icon" />
-							<h3>Peak Pedals Escapes</h3>
+							<h3>Peak Pedals </h3>
 						</div>
 						<p>
 							Experience the breathtaking beauty of Sri Lanka's hill country through our
@@ -35,7 +35,7 @@ const Footer: React.FC = () => {
 						<h3>Quick Links</h3>
 						<div className="footer-links">
 							<Link to="/">Home</Link>
-							<Link to="/tours">Our Escapes</Link>
+							<Link to="/tours">Our Picnics</Link>
 							<Link to="/about">About Us</Link>
 							<Link to="/faq">FAQ</Link>
 							<Link to="/contact">Contact</Link>
@@ -44,7 +44,7 @@ const Footer: React.FC = () => {
 
 					{/* Tours */}
 					<div className="footer-section">
-						<h3>Popular Escapes</h3>
+						<h3>Popular Picnics</h3>
 						<div className="footer-links">
 							<a href="#idalgashinna">Idalgashinna</a>
 							<a href="#bambaragala">Bambaragala Pathana</a>
@@ -74,7 +74,7 @@ const Footer: React.FC = () => {
 				</div>
 
 				<div className="footer-bottom">
-					<p>&copy; 2024 Peak Pedals Escapes. All rights reserved.  | |  Explore Sri Lanka's Hill Country Responsibly</p>
+					<p>&copy; 2024 Peak Pedals. All rights reserved.  | |  Explore Sri Lanka's Hill Country Responsibly</p>
 				</div>
 			</div>
 		</footer>

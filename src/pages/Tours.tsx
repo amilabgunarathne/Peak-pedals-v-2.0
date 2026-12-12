@@ -134,7 +134,7 @@ const Tours: React.FC = () => {
 					background: 'rgba(0, 0, 0, 0.3)'
 				}}></div>
 				<div className="hero-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
-					<h1 className="carousel-main-heading fade-in">CHOOSE FROM OUR CAREFULLY CURATED COLLECTION OF ELECTRIC BIKE ESCAPES</h1>
+					<h1 className="carousel-main-heading fade-in">CHOOSE FROM OUR CAREFULLY CURATED COLLECTION OF ELECTRIC BIKE PICNICS</h1>
 					{/* <h2 className="carousel-sub-heading fade-in">OF ELECTRIC BIKE ADVENTURES THROUGH SRI LANKA'S STUNNING HILL COUNTRY</h2> */}
 					<div className="cta-buttons fade-in" style={{ marginTop: '2rem' }}>
 						<button 
@@ -162,8 +162,7 @@ const Tours: React.FC = () => {
 					<div className="section-title">
 						<h2 className="fade-in">Mini picnics</h2>
 						<p className="fade-in">
-							Quick adventures for those short on time. Explore our short
-							escapes!
+							Quick adventures for those short on time. Explore our Mini Picnics!
 						</p>
 					</div>
 					<div className="tours-grid">

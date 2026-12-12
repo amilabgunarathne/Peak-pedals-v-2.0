@@ -492,43 +492,7 @@ const TourDetails: React.FC = () => {
         "First aid kit and emergency support",
         "Waterproof bags for belongings"
       ],
-      itinerary: [
-        {
-          time: "7:00 AM",
-          activity: "Meet at Peak Pedals Escapes base",
-          description: "Safety briefing and bike fitting"
-        },
-        {
-          time: "7:30 AM",
-          activity: "Start journey to Idalgashinna",
-          description: "Ride through misty mountain paths"
-        },
-        {
-          time: "10:00 AM",
-          activity: "Tea plantation visit",
-          description: "Learn about Ceylon tea production"
-        },
-        {
-          time: "12:30 PM",
-          activity: "Scenic picnic lunch",
-          description: "Gourmet meal with mountain views"
-        },
-        {
-          time: "2:00 PM",
-          activity: "Historic railway bridge",
-          description: "Photography and exploration"
-        },
-        {
-          time: "4:00 PM",
-          activity: "Return journey",
-          description: "Different route back through forests"
-        },
-        {
-          time: "6:00 PM",
-          activity: "Tour ends",
-          description: "Return to base with memories"
-        }
-      ],
+     
       whatToBring: [
         "Comfortable clothing and closed shoes",
         "Sunscreen and sunglasses",
@@ -578,43 +542,7 @@ const TourDetails: React.FC = () => {
         "First aid kit and emergency support",
         "Binoculars for wildlife viewing"
       ],
-      itinerary: [
-        {
-          time: "7:00 AM",
-          activity: "Meet at Peak Pedals Escapes base",
-          description: "Safety briefing and bike fitting"
-        },
-        {
-          time: "7:30 AM",
-          activity: "Journey to Bambaragala",
-          description: "Scenic ride through hill country"
-        },
-        {
-          time: "9:30 AM",
-          activity: "Enter the grasslands",
-          description: "Experience the unique landscape"
-        },
-        {
-          time: "12:00 PM",
-          activity: "Picnic in the plains",
-          description: "Lunch with 360° views"
-        },
-        {
-          time: "2:00 PM",
-          activity: "Wildlife observation",
-          description: "Spot endemic birds and animals"
-        },
-        {
-          time: "4:30 PM",
-          activity: "Sunset viewpoint",
-          description: "Photography and relaxation"
-        },
-        {
-          time: "6:30 PM",
-          activity: "Return journey",
-          description: "Evening ride back to base"
-        }
-      ],
+    
       whatToBring: [
         "Comfortable clothing and closed shoes",
         "Sunscreen and hat",
@@ -739,33 +667,7 @@ const TourDetails: React.FC = () => {
       description: "A quick exploration of Haputale town and surrounding areas. Perfect for those who want to get a taste of hill country life and local culture.",
       highlights: ["Town exploration", "Local markets", "Quick adventure", "Cultural insights"],
       includes: ["E-bike rental", "Helmet", "Guide"],
-      itinerary: [
-        {
-          time: "9:00 AM",
-          activity: "Meet at base",
-          description: "Quick briefing and bike setup"
-        },
-        {
-          time: "9:15 AM",
-          activity: "Town exploration",
-          description: "Ride through Haputale streets"
-        },
-        {
-          time: "10:00 AM",
-          activity: "Local market visit",
-          description: "Experience local culture"
-        },
-        {
-          time: "10:45 AM",
-          activity: "Scenic viewpoint",
-          description: "Quick photo stop"
-        },
-        {
-          time: "11:00 AM",
-          activity: "Return to base",
-          description: "End of short escape"
-        }
-      ],
+     
       whatToBring: ["Comfortable clothes", "Camera", "Water bottle"],
       difficulty_details: {
         level: "Easy",
@@ -839,23 +741,7 @@ const TourDetails: React.FC = () => {
       description: "A short and sweet ride to the famous Ravana Ella waterfall. Perfect for a quick nature escape.",
       highlights: ["Waterfall views", "Quick escape", "Easy ride", "Photo opportunities"],
       includes: ["E-bike rental", "Helmet", "Guide"],
-      itinerary: [
-        {
-          time: "10:00 AM",
-          activity: "Quick ride to waterfall",
-          description: "Short scenic journey"
-        },
-        {
-          time: "10:30 AM",
-          activity: "Waterfall viewing",
-          description: "Photography and relaxation"
-        },
-        {
-          time: "11:00 AM",
-          activity: "Return to base",
-          description: "End of quick escape"
-        }
-      ],
+      
       whatToBring: ["Camera", "Comfortable shoes"],
       difficulty_details: {
         level: "Easy",
@@ -977,7 +863,7 @@ const TourDetails: React.FC = () => {
       reviews: 54,
       maxPeople: 4,
       location: "Tea Factory & Dova Temple",
-      description: "Combine tea culture with spiritual heritage in this cultural short escape that showcases both industrial and religious aspects of hill country life.",
+      description: "Combine tea culture with spiritual heritage in this cultural mini picnic that showcases both industrial and religious aspects of hill country life.",
       highlights: ["Tea factory tour", "Temple visit", "Cultural experience", "Tea tasting"],
       includes: ["E-bike rental", "Helmet", "Guide", "Tea tasting"],
       itinerary: [
@@ -1019,7 +905,7 @@ const TourDetails: React.FC = () => {
     return (
       <div style={{ paddingTop: '80px', textAlign: 'center', padding: '4rem 2rem' }}>
         <h1>Tour Currently Unavailable</h1>
-        <p>This tour is not currently available. Please view our other escapes.</p>
+        <p>This tour is not currently available. Please view our other picnics.</p>
         <Link to="/tours" className="btn btn-primary">
           View Available Tours
         </Link>
@@ -1096,7 +982,7 @@ const TourDetails: React.FC = () => {
         <div className="hero-content">
           <Link to="/tours" className="btn btn-secondary" style={{ marginBottom: '2rem' }}>
             <ArrowLeft size={20} />
-            Back to Escapes
+            Back to Picnics
           </Link>
           <h1 className="fade-in">{tour.name}</h1>
           <p className="fade-in" style={{ marginBottom: '3rem' }}>{tour.description}</p>
@@ -1222,7 +1108,7 @@ const TourDetails: React.FC = () => {
                 </div>
 
                 <h3 style={{ marginTop: '1rem', textAlign: 'center', color: 'var(--primary-color)' }}>
-                  Reserve Your {tour.name} Escape
+                  Reserve Your {tour.name} Picnic
                 </h3>
                 <p style={{ marginBottom: '1.5rem', color: 'var(--gray)', textAlign: 'center' }}>
                   Fill out the form below and we'll get back to you with a customized tour proposal.
@@ -1491,7 +1377,7 @@ const TourDetails: React.FC = () => {
       <section className="section cta-section">
         <div className="container">
           <div className="cta-content fade-in">
-            <h2>Ready to Book Your {tour.name} Escape?</h2>
+            <h2>Ready to Book Your {tour.name} Picnic?</h2>
             <p>
               Join us for this unforgettable e-bike experience. Contact us today 
               to secure your spot and create memories that will last a lifetime.
@@ -1504,7 +1390,7 @@ const TourDetails: React.FC = () => {
                 Book Now - {tour.price}
               </button>
               <Link to="/tours" className="btn btn-secondary btn-large">
-                View Other Escapes
+                View Other Picnics
               </Link>
             </div>
           </div>

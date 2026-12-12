@@ -86,7 +86,7 @@ const Contact: React.FC = () => {
                 }}></div>
         <div className="hero-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
           <h1 className="carousel-main-heading fade-in">CONTACT US</h1>
-          <h2 className="carousel-sub-heading fade-in">Ready for Your Hill Country Escape?</h2>
+          <h2 className="carousel-sub-heading fade-in">Ready for Your Hill Country Picnic?</h2>
         </div>
       </section>
 

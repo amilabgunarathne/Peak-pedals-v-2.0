@@ -55,10 +55,10 @@ const Home: React.FC = () => {
     {
       id: 1,
       image: "/assets/images/cover_images/home1.JPG",
-      mainHeading: "UNFORGETTABLE E-BIKE ESCAPES",
+      mainHeading: "UNFORGETTABLE E-BIKE PicnicS",
       subHeading: "Scenic Trails - Hidden Gems - Picnic-Style Experiences",
       // subtitle: "Scenic Trails - Hidden Gems - Picnic-Style Experiences",
-      buttonText: "Book a Escape",
+      buttonText: "Book a Picnic",
       buttonLink: "/tours"
     },
     {
@@ -236,7 +236,7 @@ const Home: React.FC = () => {
       <section className="section features">
         <div className="container">
           <div className="section-title">
-            <h2 className="fade-in">Why Choose Peak Pedals Escapes?</h2>
+            <h2 className="fade-in">Why Choose Peak Pedals ?</h2>
             <p className="fade-in">
               A mindful way to explore nature, heritage, and the heart of the hills.
             </p>
@@ -260,7 +260,7 @@ const Home: React.FC = () => {
       <section className="section">
         <div className="container">
           <div className="section-title">
-            <h2 className="fade-in">Our Signature Peak Pedals Escapes</h2>
+            <h2 className="fade-in">Our Signature Peak Pedals Picnics</h2>
             <p className="fade-in">
             The rides our guests can’t stop talking about — scenic, guided, and unforgettable.
             </p>
@@ -413,7 +413,7 @@ const Home: React.FC = () => {
           
           <div className="section-cta">
             <Link to="/tours" className="btn btn-primary btn-large">
-              View All Escapes
+              View All Picnics
             </Link>
           </div>
         </div>
@@ -459,17 +459,17 @@ const Home: React.FC = () => {
       <section className="section cta-section">
         <div className="container">
           <div className="cta-content fade-in">
-            <h2>Ready for Your Hill Country Escape?</h2>
+            <h2>Ready for Your Hill Country Picnic?</h2>
             <p>
               Join us for an unforgettable journey through Sri Lanka's most beautiful landscapes. 
               Book your e-bike tour today and create memories that will last a lifetime.
             </p>
             <div className="cta-buttons">
               <Link to="/contact" className="btn btn-primary btn-large">
-                Book Your Escape
+                Book Your Picnic
               </Link>
               <Link to="/tours" className="btn btn-secondary btn-large">
-                View All Escapes
+                View All Picnics
               </Link>
             </div>
           </div>

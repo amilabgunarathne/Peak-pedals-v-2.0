@@ -130,7 +130,7 @@ const About: React.FC = () => {
 								Peak Pedals was born from a deep love for Sri Lanka's breathtaking
 								hill country and a desire to share its beauty with the world. Founded in 2024
 								, our company started with a simple vision: to offer
-								sustainable, authentic, and unforgettable escapes through the misty mountains
+								sustainable, authentic, and unforgettable picnics through the misty mountains
 								and tea plantations around Haputale.
 							</p>
 							<p>
