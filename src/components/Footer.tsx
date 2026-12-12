@@ -75,6 +75,7 @@ const Footer: React.FC = () => {
 
 				<div className="footer-bottom">
 					<p>&copy; 2024 Peak Pedals. All rights reserved.  | |  Explore Sri Lanka's Hill Country Responsibly</p>
+					<p>Made with ❤️ in Bandarawela, Sri Lanka</p>
 				</div>
 			</div>
 		</footer>

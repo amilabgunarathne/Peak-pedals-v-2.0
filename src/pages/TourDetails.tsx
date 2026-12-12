@@ -1514,12 +1514,12 @@ const TourDetails: React.FC = () => {
                     {isSubmitting ? 'Sending Your Request...' : 'Send Booking Inquiry'}
                   </button>
                   
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <a href="tel:+94771234567" className="btn btn-secondary" style={{ flex: 1 }}>
+                  <div className="booking-contact-actions">
+                    <a href="tel:+94771234567" className="btn booking-contact-btn">
                       <Phone size={16} />
                       Call
                     </a>
-                    <a href="mailto:info@peakpedals.lk" className="btn btn-secondary" style={{ flex: 1 }}>
+                    <a href="mailto:info@peakpedals.lk" className="btn booking-contact-btn">
                       <Mail size={16} />
                       Email
                     </a>
@@ -1529,9 +1529,11 @@ const TourDetails: React.FC = () => {
 
               <div className="info-card">
                 <h3>Difficulty Level</h3>
-                <p><strong>Fitness:</strong> {tour.difficulty_details.fitness}</p>
-                <p><strong>Terrain:</strong> {tour.difficulty_details.terrain}</p>
-                <p><strong>Elevation:</strong> {tour.difficulty_details.elevation}</p>
+                <ul className="detail-list">
+                  <li><span>Fitness</span>{tour.difficulty_details.fitness}</li>
+                  <li><span>Terrain</span>{tour.difficulty_details.terrain}</li>
+                  <li><span>Elevation</span>{tour.difficulty_details.elevation}</li>
+                </ul>
               </div>
 
               <div className="info-card">
@@ -1547,11 +1549,11 @@ const TourDetails: React.FC = () => {
 
               <div className="info-card">
                 <h3>What's Included</h3>
-                <ul>
+                <ul className="detail-list detail-list-ticks">
                   {tour.includes.map((item, i) => (
                     <li key={i}>
-                      <Check size={16} style={{ color: 'var(--primary-color)', marginRight: '0.5rem' }} />
-                      {item}
+                      <Check size={16} />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -1559,9 +1561,9 @@ const TourDetails: React.FC = () => {
 
               <div className="info-card">
                 <h3>What to Bring</h3>
-                <ul>
+                <ul className="detail-list detail-list-bullets">
                   {tour.whatToBring.map((item, i) => (
-                    <li key={i}>{item}</li>
+                    <li key={i}><span>{item}</span></li>
                   ))}
                 </ul>
               </div>
