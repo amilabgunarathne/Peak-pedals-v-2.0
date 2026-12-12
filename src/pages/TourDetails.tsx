@@ -1427,10 +1427,7 @@ const TourDetails: React.FC = () => {
 
               <div className="info-card">
                 <h3>Difficulty Level</h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                  <span className="tour-badge">{tour.difficulty_details.level}</span>
-                  <span>{tour.difficulty_details.fitness}</span>
-                </div>
+                <p><strong>Fitness:</strong> {tour.difficulty_details.fitness}</p>
                 <p><strong>Terrain:</strong> {tour.difficulty_details.terrain}</p>
                 <p><strong>Elevation:</strong> {tour.difficulty_details.elevation}</p>
               </div>
