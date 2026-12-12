@@ -357,7 +357,7 @@ const Home: React.FC = () => {
                     <p className="tour-description">{tour.description}</p>
                     
                     <div className="tour-meta">
-                      <div className="tour-rating">
+                      {/* <div className="tour-rating">
                         <div className="stars">
                           {[...Array(5)].map((_, i) => (
                             <Star 
@@ -368,7 +368,7 @@ const Home: React.FC = () => {
                           ))}
                         </div>
                         <span className="rating-text">({tour.reviews || 0} reviews)</span>
-                      </div>
+                      </div> */}
                       
                       <div className="tour-details">
                         <div className="detail">

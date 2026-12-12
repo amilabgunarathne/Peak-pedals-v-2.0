@@ -408,6 +408,12 @@ const TourDetails: React.FC = () => {
     return emailRegex.test(email);
   };
 
+  const getLocalDateString = () => {
+    const today = new Date();
+    const offset = today.getTimezoneOffset() * 60 * 1000;
+    return new Date(today.getTime() - offset).toISOString().split('T')[0];
+  };
+
   const getPhoneError = (value: string): string => {
     const trimmedValue = value.trim();
     const digitCount = trimmedValue.replace(/\D/g, '').length;
@@ -463,6 +469,8 @@ const TourDetails: React.FC = () => {
 
     if (!formData.preferredDate) {
       newErrors.preferredDate = 'This field is required';
+    } else if (formData.preferredDate < getLocalDateString()) {
+      newErrors.preferredDate = 'Please choose today or a future date';
     }
 
     setErrors(newErrors);
@@ -500,6 +508,8 @@ const TourDetails: React.FC = () => {
     if (name === 'preferredDate') {
       if (!value) {
         setErrors(prev => ({ ...prev, preferredDate: 'This field is required' }));
+      } else if (value < getLocalDateString()) {
+        setErrors(prev => ({ ...prev, preferredDate: 'Please choose today or a future date' }));
       } else {
         setErrors(prev => ({ ...prev, preferredDate: '' }));
       }
@@ -1123,7 +1133,7 @@ const TourDetails: React.FC = () => {
     <div style={{ paddingTop: '80px' }}>
       {/* Hero Section */}
       <section 
-        className="hero" 
+        className="hero tour-details-hero" 
         style={{ 
           height: '70vh',
           backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.25)), url(${tour.image})`
@@ -1436,7 +1446,7 @@ const TourDetails: React.FC = () => {
                         name="preferredDate"
                         value={formData.preferredDate}
                         onChange={handleInputChange}
-                        min={new Date().toISOString().split('T')[0]}
+                        min={getLocalDateString()}
                         disabled={isSubmitting}
                         style={{borderColor: errors.preferredDate ? 'red' : ''}}
                       />

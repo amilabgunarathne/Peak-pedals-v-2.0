@@ -114,14 +114,6 @@ const Tours: React.FC = () => {
 					paddingBottom: '150px'
 				}}
 			>
-				<div style={{
-					position: 'absolute',
-					top: 0,
-					left: 0,
-					width: '100%',
-					height: '100%',
-					background: 'rgba(0, 0, 0, 0.3)'
-				}}></div>
 				<div className="hero-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
 					<h1 className="carousel-main-heading fade-in">CHOOSE FROM OUR CAREFULLY CURATED COLLECTION OF ELECTRIC BIKE PICNICS</h1>
 					{/* <h2 className="carousel-sub-heading fade-in">OF ELECTRIC BIKE ADVENTURES THROUGH SRI LANKA'S STUNNING HILL COUNTRY</h2> */}

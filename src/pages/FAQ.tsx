@@ -279,7 +279,7 @@ const FAQ: React.FC = () => {
               <a href="/contact" className="btn btn-primary btn-large">
                 Contact Us
               </a>
-              <a href="https://wa.me/94771234567" className="btn btn-secondary btn-large">
+              <a href="https://wa.me/94717401012" className="btn btn-secondary btn-large">
                 WhatsApp Us
               </a>
             </div>
