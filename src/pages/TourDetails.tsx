@@ -1143,68 +1143,8 @@ const TourDetails: React.FC = () => {
             {/* Left Column - Tour Details */}
             <div className="slide-in-left">
               <div className="tour-overview">
-                <h2>Tour Overview</h2>
-                
-                {/* <div className="tour-meta" style={{ marginBottom: '2rem' }}>
-                  <div className="tour-rating">
-                    <div className="stars">
-                      {[...Array(5)].map((_, i) => (
-                        <Star 
-                          key={i} 
-                          size={20}
-                          className={`star ${i < tour.rating ? 'filled' : ''}`}
-                        />
-                      ))}
-                    </div>
-                    <span className="rating-text">({tour.reviews} reviews)</span>
-                  </div>
-                </div> */}
-
+                <h2>Daily Itinerary</h2>
                 <div className="info-card">
-                  <h3>Difficulty Level</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                    <span className="tour-badge">{tour.difficulty_details.level}</span>
-                    <span>{tour.difficulty_details.fitness}</span>
-                  </div>
-                  <p><strong>Terrain:</strong> {tour.difficulty_details.terrain}</p>
-                  <p><strong>Elevation:</strong> {tour.difficulty_details.elevation}</p>
-                </div>
-
-                <div className="info-card">
-                  <h3>Highlights</h3>
-                  <div className="tour-highlights">
-                    {tour.highlights.map((highlight, i) => (
-                      <span key={i} className="highlight-tag">
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="info-card">
-                  <h3>What's Included</h3>
-                  <ul>
-                    {tour.includes.map((item, i) => (
-                      <li key={i}>
-                        <Check size={16} style={{ color: 'var(--primary-color)', marginRight: '0.5rem' }} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="info-card">
-                  <h3>What to Bring</h3>
-                  <ul>
-                    {tour.whatToBring.map((item, i) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Itinerary */}
-                <div className="info-card">
-                  <h3>Daily Itinerary</h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     {tour.itinerary.map((item, i) => (
                       <div key={i} style={{ 
@@ -1234,32 +1174,6 @@ const TourDetails: React.FC = () => {
 
             {/* Right Column - Booking Form */}
             <div className="slide-in-right">
-              {/* Price Card */}
-              <div className="info-card" style={{ marginBottom: '2rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                  <div>
-                    <span className="price" style={{ fontSize: '2rem' }}>{tour.price}</span>
-                    {tour.originalPrice && (
-                      <span className="original-price" style={{ textDecoration: 'line-through', marginLeft: '0.5rem' }}>
-                        {tour.originalPrice}
-                      </span>
-                    )}
-                    <div className="price-label">per person</div>
-                    <div style={{ 
-                      fontSize: '0.9rem', 
-                      color: 'var(--primary-color)', 
-                      fontWeight: '600',
-                      marginTop: '0.5rem'
-                    }}>
-                      Bring more friends, save more — up to 15% off when 4 ride together!
-                    </div>
-                  </div>
-                  <div className="tour-badge">
-                    {tour.difficulty}
-                  </div>
-                </div>
-              </div>
-
               {/* Highlighted Booking Form */}
               <div 
                 className="info-card" 
@@ -1490,6 +1404,74 @@ const TourDetails: React.FC = () => {
                     </a>
                   </div>
                 </form>
+              </div>
+
+              {/* Price Card */}
+              <div className="info-card" style={{ marginTop: '2rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div>
+                    <span className="price" style={{ fontSize: '2rem' }}>{tour.price}</span>
+                    {tour.originalPrice && (
+                      <span className="original-price" style={{ textDecoration: 'line-through', marginLeft: '0.5rem' }}>
+                        {tour.originalPrice}
+                      </span>
+                    )}
+                    <div className="price-label">per person</div>
+                    <div style={{ 
+                      fontSize: '0.9rem', 
+                      color: 'var(--primary-color)', 
+                      fontWeight: '600',
+                      marginTop: '0.5rem'
+                    }}>
+                      Bring more friends, save more — up to 15% off when 4 ride together!
+                    </div>
+                  </div>
+                  <div className="tour-badge">
+                    {tour.difficulty}
+                  </div>
+                </div>
+              </div>
+
+              <div className="info-card">
+                <h3>Difficulty Level</h3>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+                  <span className="tour-badge">{tour.difficulty_details.level}</span>
+                  <span>{tour.difficulty_details.fitness}</span>
+                </div>
+                <p><strong>Terrain:</strong> {tour.difficulty_details.terrain}</p>
+                <p><strong>Elevation:</strong> {tour.difficulty_details.elevation}</p>
+              </div>
+
+              <div className="info-card">
+                <h3>Highlights</h3>
+                <div className="tour-highlights">
+                  {tour.highlights.map((highlight, i) => (
+                    <span key={i} className="highlight-tag">
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="info-card">
+                <h3>What's Included</h3>
+                <ul>
+                  {tour.includes.map((item, i) => (
+                    <li key={i}>
+                      <Check size={16} style={{ color: 'var(--primary-color)', marginRight: '0.5rem' }} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="info-card">
+                <h3>What to Bring</h3>
+                <ul>
+                  {tour.whatToBring.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
