@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, HelpCircle, Clock, Users, MapPin, Shield, Leaf, Camera } from 'lucide-react';
+import { ChevronDown, ChevronUp, HelpCircle, Clock, Users, MapPin, Shield, Leaf, Camera, AlertTriangle } from 'lucide-react';
 
 const FAQ: React.FC = () => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
@@ -48,7 +48,7 @@ const FAQ: React.FC = () => {
         },
         {
           question: "Do you offer group discounts?",
-          answer: "Yes! Groups of 2 or more receive a 10% discount. Groups of 10+ receive a 15% discount. Corporate and educational groups may qualify for additional discounts."
+          answer: "Yes! Groups of 2 or more receive from 5% to 15% discount. Corporate and educational groups may qualify for additional discounts."
         }
       ]
     },
@@ -62,7 +62,7 @@ const FAQ: React.FC = () => {
         },
         {
           question: "How difficult are the Picnics?",
-          answer: "We offer Picnics for all fitness levels. Easy Picnics are suitable for beginners and families. Moderate Picnics require basic fitness. Challenging Picnics are for experienced riders. Our e-bikes make hills much easier!"
+          answer: "We offer Picnics for all fitness levels. Easy Picnics are suitable for beginners and families. Moderate Picnics require basic fitness. Difficult Picnics are for experienced riders. Our e-bikes make hills much easier!"
         },
         {
           question: "What happens if it rains?",
@@ -70,7 +70,7 @@ const FAQ: React.FC = () => {
         },
         {
           question: "Can children participate in the Picnics?",
-          answer: "Children 12+ can participate with adult supervision. We have smaller bikes available. Children under 16 must be accompanied by a parent/guardian. Some challenging Picnics have age restrictions for safety."
+          answer: "Children 12+ can participate with adult supervision. Children under 16 must be accompanied by a parent/guardian. Some challenging Picnics have age restrictions for safety."
         }
       ]
     },
@@ -84,7 +84,7 @@ const FAQ: React.FC = () => {
         },
         {
           question: "What safety equipment is provided?",
-          answer: "We provide certified helmets, reflective vests, first aid kits, and emergency communication devices. Our guides are trained in first aid and emergency procedures."
+          answer: "We provide certified helmets, reflective vests, and first aid kits. Our guides are trained in first aid and emergency procedures."
         },
         {
           question: "Do I need cycling experience?",
@@ -92,10 +92,34 @@ const FAQ: React.FC = () => {
         },
         {
           question: "What are the weight and age limits?",
-          answer: "Maximum weight limit is 120kg (265 lbs). Minimum age is 12 years. Riders must be able to safely operate a bicycle and follow safety instructions."
+          answer: "Maximum weight limit is 90kg. For difficult routes it's 80KG. Minimum age is 12 years. Riders must be able to safely operate a bicycle and follow safety instructions."
         }
       ]
     },
+        {
+      title: "Restrictions & Things to Avoid",
+      icon: <AlertTriangle className="category-icon" />,
+      faqs: [
+        {
+          question: "Who should avoid joining an e-bike tour?",
+          answer: "For safety reasons, guests who are pregnant, under the influence of alcohol or medication that impairs balance, or have severe heart, back, or joint conditions should avoid riding. Guests must also be able to ride a standard bicycle confidently."
+        },
+        {
+          question: "Are there any age, height, or weight restrictions?",
+          answer: "Riders must be at least 14 years old (with adult supervision for minors) and tall enough to comfortably stand over the bike frame and reach the brakes. For safety and battery performance, our e-bikes have a maximum rider weight limit of 90 kg ."
+        },
+        {
+          question: "What items are restricted during the tour and picnic?",
+          answer: "Alcohol, illegal substances, and smoking or vaping near dry grasslands and forest reserves are strictly prohibited. We also ask guests to avoid bringing single-use plastics so we can keep Sri Lanka's hill country clean."
+        },
+     
+        {
+          question: "Are there any rules regarding wildlife and local communities?",
+          answer: "Please avoid feeding wild animals, plucking tea leaves or protected mountain flora, and entering private estate worker homes without permission. Always follow your guide's instructions when passing through villages and tea plantations."
+        }
+      ]
+    },
+
     {
       title: "What to Bring",
       icon: <Camera className="category-icon" />,
@@ -114,7 +138,7 @@ const FAQ: React.FC = () => {
         },
         {
           question: "Is food provided on Picnics?",
-          answer: "Depends on the Picnic. Breakfast Picnics include traditional Sri Lankan breakfast. Full-day Picnics include lunch. Picnic Picnics feature gourmet outdoor dining. Snacks and refreshments are provided on all Picnics."
+          answer: "Depends on the Picnic. Breakfast Picnics include traditional Sri Lankan breakfast. Full-day Picnics include lunch. Picnics feature gourmet outdoor dining. Snacks and refreshments are provided on all Picnics."
         }
       ]
     },
@@ -124,11 +148,11 @@ const FAQ: React.FC = () => {
       faqs: [
         {
           question: "Where do Picnics start and end?",
-          answer: "All Picnics start and end at our base in Haputale town center. We're easily accessible from major hotels and guesthouses. Exact meeting point details are provided with booking confirmation."
+          answer: "Depends on the route. Normally we provide hotel pickup and dropoff for all inclusive full day picnics. We're easily accessible from major hotels and guesthouses. Exact meeting point details are provided in specific picnic descriptions."
         },
         {
           question: "Do you provide transportation to the starting point?",
-          answer: "We can arrange pickup from accommodations in Haputale town for a small fee. For guests staying further away, we can recommend reliable transport options or arrange transfers."
+          answer: "For mini picnics, We can arrange pickup from accommodations in Ella or Haputale town for a small fee. For full-day picnics, we provide complimentary pickup and dropoff from most hotels in the area. Please confirm when booking."
         },
         {
           question: "How do I get to Haputale?",

@@ -127,7 +127,7 @@ const Home: React.FC = () => {
       date: "October 2024",
       rating: 5,
       text: "From eco-friendly bikes to knowledgeable guides, Peak Pedals made our tour the highlight of our trip.",
-      image: "/public/assets/images/testimonials/test2.jpeg"
+      image: "https://i.ibb.co/hvzpJv9/6118153902562677887.jpg"
     },
     {
       name: "Prabhath",
