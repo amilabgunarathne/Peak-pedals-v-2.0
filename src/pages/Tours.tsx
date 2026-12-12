@@ -7,9 +7,7 @@ import { useTours } from '../context/TourContext';
 
 
 const Tours: React.FC = () => {
-	// const [shortTours, setShortTours] = useState<Tour[]>([]);
-	// const [picnicTours, setPicnicTours] = useState<Tour[]>([]);
-	// const [loading, setLoading] = useState(true);
+
 
 
 	const { tours, loading } = useTours();
@@ -72,16 +70,7 @@ const Tours: React.FC = () => {
 	}, []);
 
 
-	// const TourList: React.FC<{ tours: Tour[] }> = ({ tours }) => (
-	// 	<div>
-	// 		{tours.map((tour) => (
-	// 			<div key={tour.id}>
-	// 				<h3>{tour.name}</h3>
-	// 				<p>{tour.description}</p>
-	// 			</div>
-	// 		))}
-	// 	</div>
-	// );
+
 	return (
   <>
     {loading ? (
@@ -236,7 +225,7 @@ const Tours: React.FC = () => {
 						<h2 className="fade-in">All Inclusive E-bike Picnics</h2>
 						<p className="fade-in">
 							Enjoy a gourmet picnic and scenic ride. Discover our exclusive
-							e-bike picnic tours!
+							e-bike picnics!
 						</p>
 					</div>
 					<div className="tours-grid">
@@ -304,7 +293,7 @@ const Tours: React.FC = () => {
 								<li>Sunscreen and sunglasses</li>
 								<li>Camera or smartphone</li>
 								<li>Water bottle (we provide refills)</li>
-								<li>Light jacket for early morning tours</li>
+								<li>Light jacket for early morning picnicss</li>
 								<li>Personal medications if needed</li>
 							</ul>
 						</div>
@@ -315,9 +304,9 @@ const Tours: React.FC = () => {
 							<ul>
 								<li>Advance booking recommended</li>
 								<li>Minimum age: 12 years</li>
-								<li>Maximum weight limit: 120kg</li>
+								<li>Maximum weight limit: 80kg</li>
 								<li>Free cancellation 24 hours before</li>
-								<li>Weather-dependent tours</li>
+								<li>Weather-dependent picnics</li>
 								<li>Group discounts available</li>
 							</ul>
 						</div>

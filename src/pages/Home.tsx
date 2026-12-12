@@ -32,14 +32,10 @@ const Home: React.FC = () => {
 
     return () => observer.disconnect();
 
-    //    if (popularTours.length === 0) {
-    //   console.log('empty');
-    //   fetchTours();
-     
-    // }
+  
   }, [popularTours, fetchTours]);
 
-  // Data fetching is now handled by TourContext
+ 
 
   // Auto-scroll carousel
   useEffect(() => {
@@ -73,7 +69,7 @@ const Home: React.FC = () => {
     {
       id: 3,
       image: "/assets/images/cover_images/home3.jpg",
-      mainHeading: "ENJOY A LOVELY TOUR",
+      mainHeading: "ENJOY A LOVELY PICNIC",
       subHeading: "Unwind on two wheels",
       // subtitle: "Scenic Trails - Hidden Gems - Picnic-Style Experiences",
       buttonText: "Explore",
@@ -96,7 +92,7 @@ const Home: React.FC = () => {
   const features = [
     {
       icon: <Coffee className="feature-icon-svg" />,
-      title: "Unforgettable Picnic Tours",
+      title: "Unforgettable Picnics",
       description: "Savor a thoughtfully prepared picnic lunch on your e-bike journey. Pause at stunning hilltop spots for a meal with a view — a dreamy experience you've never had or even imagined."
     },
     {
@@ -112,7 +108,7 @@ const Home: React.FC = () => {
     {
       icon: <Camera className="feature-icon-svg" />,
       title: "Authentic Tea Plantation Visits",
-      description: "Step into the world of Ceylon tea with guided tours of live tea estates and factories. Learn the craft, taste the freshness, and witness local traditions."
+      description: "Step into the world of Ceylon tea with guided picnics of live tea estates and factories. Learn the craft, taste the freshness, and witness local traditions."
     }
   ];
 
@@ -269,7 +265,7 @@ const Home: React.FC = () => {
           <div className="tours-grid">
             {loading ? (
               <div style={{ display: "flex", justifyContent: "center", marginTop: "50px" }}>
-                <p>Loading popular tours...</p>
+                <p>Loading popular picnics...</p>
               </div>
             ) : error ? (
               <div style={{ display: "flex", justifyContent: "center", marginTop: "50px" }}>
@@ -283,7 +279,7 @@ const Home: React.FC = () => {
               </div>
             ) : popularTours.length === 0 ? (
               <div style={{ display: "flex", justifyContent: "center", marginTop: "50px" }}>
-                <p>No popular tours available at the moment.</p>
+                <p>No popular picnics available at the moment.</p>
               </div>
             ) : (
               popularTours.filter((tour) => tour.available).map((tour, index) => (
@@ -316,7 +312,7 @@ const Home: React.FC = () => {
         cursor: 'pointer',
         transition: 'transform 0.2s, box-shadow 0.2s'
       }}
-                    title="Most Popular Tour"
+                    title="Most Popular Picnic"
                     onMouseEnter={(e) => {
                       e.currentTarget.style.transform = 'scale(1.1)';
                       e.currentTarget.style.boxShadow = '0 4px 16px rgba(255, 107, 53, 0.6)';
@@ -462,7 +458,7 @@ const Home: React.FC = () => {
             <h2>Ready for Your Hill Country Picnic?</h2>
             <p>
               Join us for an unforgettable journey through Sri Lanka's most beautiful landscapes. 
-              Book your e-bike tour today and create memories that will last a lifetime.
+              Book your e-bike picnictoday and create memories that will last a lifetime.
             </p>
             <div className="cta-buttons">
               <Link to="/contact" className="btn btn-primary btn-large">

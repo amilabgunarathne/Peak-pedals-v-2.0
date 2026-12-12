@@ -35,42 +35,42 @@ const FAQ: React.FC = () => {
       icon: <Clock className="category-icon" />,
       faqs: [
         {
-          question: "How far in advance should I book my tour?",
+          question: "How far in advance should I book my picnic?",
           answer: "We recommend booking at least 24-48 hours in advance, especially during peak season (December to March). However, we can sometimes accommodate same-day bookings if bikes are available."
         },
         {
           question: "What is your cancellation policy?",
-          answer: "Free cancellation up to 24 hours before your tour. Cancellations within 24 hours are subject to a 50% charge. No-shows will be charged the full amount. Weather-related cancellations are fully refundable."
+          answer: "Free cancellation up to 24 hours before your picnic. Cancellations within 24 hours are subject to a 50% charge. No-shows will be charged the full amount. Weather-related cancellations are fully refundable."
         },
         {
           question: "Can I modify my booking after confirmation?",
-          answer: "Yes, you can modify your booking up to 12 hours before the tour start time, subject to availability. Changes to group size or tour type may affect pricing."
+          answer: "Yes, you can modify your booking up to 12 hours before the Picnic start time, subject to availability. Changes to group size or Picnic type may affect pricing."
         },
         {
           question: "Do you offer group discounts?",
-          answer: "Yes! Groups of 6 or more receive a 10% discount. Groups of 10+ receive a 15% discount. Corporate and educational groups may qualify for additional discounts."
+          answer: "Yes! Groups of 2 or more receive a 10% discount. Groups of 10+ receive a 15% discount. Corporate and educational groups may qualify for additional discounts."
         }
       ]
     },
     {
-      title: "Tour Details",
+      title: "Picnic Details",
       icon: <MapPin className="category-icon" />,
       faqs: [
         {
-          question: "What is included in the tour price?",
-          answer: "All tours include premium e-bike rental, safety helmet, professional guide, refreshments/meals as specified, photography assistance, and emergency support. Specific inclusions vary by tour - check individual tour descriptions."
+          question: "What is included in the Picnic price?",
+          answer: "All Picnics include premium e-bike rental, safety helmet, professional guide, refreshments/meals as specified, photography assistance, and emergency support. Specific inclusions vary by Picnic - check individual Picnic descriptions."
         },
         {
-          question: "How difficult are the tours?",
-          answer: "We offer tours for all fitness levels. Easy tours are suitable for beginners and families. Moderate tours require basic fitness. Challenging tours are for experienced riders. Our e-bikes make hills much easier!"
+          question: "How difficult are the Picnics?",
+          answer: "We offer Picnics for all fitness levels. Easy Picnics are suitable for beginners and families. Moderate Picnics require basic fitness. Challenging Picnics are for experienced riders. Our e-bikes make hills much easier!"
         },
         {
           question: "What happens if it rains?",
-          answer: "Tours may be postponed or cancelled for safety during heavy rain. Light rain doesn't usually stop us - we provide rain gear! We'll contact you if weather conditions are unsuitable and offer rescheduling or full refund."
+          answer: "Picnics may be postponed or cancelled for safety during heavy rain. Light rain doesn't usually stop us - we provide rain gear! We'll contact you if weather conditions are unsuitable and offer rescheduling or full refund."
         },
         {
-          question: "Can children participate in the tours?",
-          answer: "Children 12+ can participate with adult supervision. We have smaller bikes available. Children under 16 must be accompanied by a parent/guardian. Some challenging tours have age restrictions for safety."
+          question: "Can children participate in the Picnics?",
+          answer: "Children 12+ can participate with adult supervision. We have smaller bikes available. Children under 16 must be accompanied by a parent/guardian. Some challenging Picnics have age restrictions for safety."
         }
       ]
     },
@@ -80,7 +80,7 @@ const FAQ: React.FC = () => {
       faqs: [
         {
           question: "Are the e-bikes safe and well-maintained?",
-          answer: "Absolutely! Our premium e-bikes are serviced daily and undergo comprehensive maintenance weekly. All bikes are equipped with quality brakes, lights, and safety features. We provide full safety briefings before each tour."
+          answer: "Absolutely! Our premium e-bikes are serviced daily and undergo comprehensive maintenance weekly. All bikes are equipped with quality brakes, lights, and safety features. We provide full safety briefings before each Picnic."
         },
         {
           question: "What safety equipment is provided?",
@@ -101,20 +101,20 @@ const FAQ: React.FC = () => {
       icon: <Camera className="category-icon" />,
       faqs: [
         {
-          question: "What should I wear for the tour?",
+          question: "What should I wear for the Picnic?",
           answer: "Comfortable, weather-appropriate clothing and closed-toe shoes (sneakers or hiking shoes). Avoid loose clothing that might catch in bike parts. We recommend layers for changing mountain weather."
         },
         {
           question: "What should I bring?",
-          answer: "Bring sunscreen, sunglasses, camera/phone, water bottle (we provide refills), and any personal medications. Light jacket for early morning tours. We provide waterproof bags for your belongings."
+          answer: "Bring sunscreen, sunglasses, camera/phone, water bottle (we provide refills), and any personal medications. Light jacket for early morning Picnics. We provide waterproof bags for your belongings."
         },
         {
           question: "Can I bring my own camera equipment?",
           answer: "Yes! We encourage photography and provide secure storage. Our guides are happy to help with photos and know the best spots. Professional photographers can bring equipment - we have special secure carriers."
         },
         {
-          question: "Is food provided on tours?",
-          answer: "Depends on the tour. Breakfast tours include traditional Sri Lankan breakfast. Full-day tours include lunch. Picnic tours feature gourmet outdoor dining. Snacks and refreshments are provided on all tours."
+          question: "Is food provided on Picnics?",
+          answer: "Depends on the Picnic. Breakfast Picnics include traditional Sri Lankan breakfast. Full-day Picnics include lunch. Picnic Picnics feature gourmet outdoor dining. Snacks and refreshments are provided on all Picnics."
         }
       ]
     },
@@ -123,8 +123,8 @@ const FAQ: React.FC = () => {
       icon: <Users className="category-icon" />,
       faqs: [
         {
-          question: "Where do tours start and end?",
-          answer: "All tours start and end at our base in Haputale town center. We're easily accessible from major hotels and guesthouses. Exact meeting point details are provided with booking confirmation."
+          question: "Where do Picnics start and end?",
+          answer: "All Picnics start and end at our base in Haputale town center. We're easily accessible from major hotels and guesthouses. Exact meeting point details are provided with booking confirmation."
         },
         {
           question: "Do you provide transportation to the starting point?",
@@ -149,15 +149,15 @@ const FAQ: React.FC = () => {
           answer: "Yes! We can accommodate vegetarian, vegan, gluten-free, and other dietary requirements. Please inform us when booking so we can prepare appropriate meals and snacks."
         },
         {
-          question: "Do you offer private tours?",
-          answer: "Yes! Private tours are available for couples, families, or groups who prefer a personalized experience. Private tours can be customized to your interests and fitness level."
+          question: "Do you offer private Picnics?",
+          answer: "Yes! Private Picnics are available for couples, families, or groups who prefer a personalized experience. Private Picnics can be customized to your interests and fitness level."
         },
         {
-          question: "Can tours be customized?",
-          answer: "Absolutely! We love creating unique experiences. Tell us your interests - photography, culture, nature, adventure - and we'll design a tour just for you. Custom tours require advance notice."
+          question: "Can Picnics be customized?",
+          answer: "Absolutely! We love creating unique experiences. Tell us your interests - photography, culture, nature, adventure - and we'll design a Picnic just for you. Custom Picnics require advance notice."
         },
         {
-          question: "Are tours suitable for people with disabilities?",
+          question: "Are Picnics suitable for people with disabilities?",
           answer: "We strive to be inclusive. Some of our easier routes may be suitable depending on the specific disability. Please contact us to discuss your needs and we'll work together to find the best options."
         }
       ]

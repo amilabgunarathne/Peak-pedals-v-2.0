@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
 						</div>
 						<p>
 							Experience the breathtaking beauty of Sri Lanka's hill country through our
-							eco-friendly electric bike tours and scenic picnic adventures around Haputale.
+							eco-friendly electric bike picnics and scenic adventures around Haputale.
 						</p>
 						<div className="social-links">
 							<a href="#" aria-label="Facebook">
