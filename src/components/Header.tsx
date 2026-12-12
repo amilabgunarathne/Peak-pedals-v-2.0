@@ -31,16 +31,19 @@ const Header: React.FC = () => {
 	return (
 		<header className={`header ${isScrolled ? 'scrolled' : ''}`}>
 			<nav className="navbar">
-			<Link to="/" className="logo" onClick={closeMenu}>
+		<Link to="/" className="logo" onClick={closeMenu}>
     <img
         src="/assets/images/peak pedals logo.jpg"
         alt="Peak Pedals Escapes logo"
         className="logo-icon"
         style={{ height: '40px', width: 'auto' }}
     />
-    <span className="hangyaboly-text logo-text">
-        <span className="logo-line-1">Peak Pedals</span>
-        <span className="logo-line-2">E-bike Picnics</span>
+    <span
+        className="hangyaboly-text"
+        style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}
+    >
+        <span style={{ display: 'block', fontSize: '1.3rem' }}>Peak Pedals</span>
+        <span style={{ display: 'block', fontSize: '0.85rem' }}>E-bike Picnics</span>
     </span>
 </Link>
 
