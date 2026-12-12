@@ -59,7 +59,7 @@ const Home: React.FC = () => {
     },
     {
       id: 2,
-      image: "/assets/images/cover_images/home2.jpg",
+      image: "url('/assets/images/cover_images/aboutus.jpeg",
       mainHeading: "DISCOVER FANTASTIC PLACES",
       subHeading: "Experience the Best of Hill Country",
       // subtitle: "We offer a variety of services and options",

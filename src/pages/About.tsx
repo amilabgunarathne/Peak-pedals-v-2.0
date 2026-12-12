@@ -101,7 +101,7 @@ const About: React.FC = () => {
 					background: 'rgba(0, 0, 0, 0.15)'
 				}}></div>
 				<div className="hero-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
-					<h1 className="carousel-main-heading fade-in">ABOUT HILL COUNTRY E-BIKES</h1>
+					<h1 className="carousel-main-heading fade-in">ABOUT PEAK PEDALS E-BIKE PICNICS</h1>
 					<h2 className="carousel-sub-heading fade-in">Passionate About Sharing Sri Lanka's Hill Country Beauty</h2>
 				</div>
 			</section>
