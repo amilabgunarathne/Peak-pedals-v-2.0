@@ -82,7 +82,7 @@ const About: React.FC = () => {
 			{/* Hero Section with Cover Image */}
 			<section className="hero" style={{
 				height: '100vh',
-				backgroundImage: `url('/assets/images/cover_images/aboutus.jpeg')`,
+				backgroundImage: `url('/assets/images/cover_images/home2.jpg')`,
 				backgroundPosition: 'center',
 				backgroundSize: 'cover',
 				backgroundRepeat: 'no-repeat',
