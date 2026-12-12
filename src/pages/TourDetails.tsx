@@ -357,7 +357,7 @@ const TourDetails: React.FC = () => {
         timestamp: new Date().toISOString(),
         name: formData.name,
         email: formData.email,
-        phone: formData.phone || 'Not provided',
+        phone: formData.phone.trim() || 'Not provided',
         country: formData.country || 'Not specified',
         tourName: tour?.name || 'Unknown Tour',
         groupSize: formData.groupSize || 'Not specified',

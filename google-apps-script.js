@@ -45,12 +45,17 @@ function doPost(e) {
     const timestamp = new Date(data.timestamp);
     const formattedTimestamp = Utilities.formatDate(timestamp, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
     
+    const phone = typeof data.phone === 'string' && data.phone.trim()
+      ? data.phone.trim()
+      : 'Not provided';
+    const phoneAsText = phone.startsWith('+') ? `'${phone}` : phone;
+
     // Prepare row data
     const rowData = [
       formattedTimestamp,
       data.name || '',
       data.email || '',
-      data.phone || 'Not provided',
+      phoneAsText,
       data.tourName || '',
       data.groupSize || 'Not specified',
       data.preferredDate || 'Not specified',
