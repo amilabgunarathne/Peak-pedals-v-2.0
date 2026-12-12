@@ -167,6 +167,7 @@ const TourDetails: React.FC = () => {
   const [countryQuery, setCountryQuery] = useState('');
   const [showCountrySuggestions, setShowCountrySuggestions] = useState(false);
   const [activeCountryIndex, setActiveCountryIndex] = useState(0);
+  const [countryPhoneCode, setCountryPhoneCode] = useState('');
 
   // Country data with phone codes
   const countries = [
@@ -370,16 +371,10 @@ const TourDetails: React.FC = () => {
 
   const selectCountry = (country: typeof countries[number]) => {
     setCountryQuery(country.name);
+    setCountryPhoneCode(country.phone);
     setFormData((prev) => ({ ...prev, country: country.name }));
     setErrors((prev) => ({ ...prev, country: '' }));
     setShowCountrySuggestions(false);
-
-    if (!formData.phone.startsWith('+')) {
-      setFormData((prev) => ({
-        ...prev,
-        phone: `${country.phone} `
-      }));
-    }
   };
 
 
@@ -533,7 +528,9 @@ const TourDetails: React.FC = () => {
         timestamp: new Date().toISOString(),
         name: formData.name,
         email: formData.email,
-        phone: formData.phone.trim() || 'Not provided',
+        phone: formData.phone.trim()
+          ? `${countryPhoneCode} ${formData.phone.trim()}`
+          : 'Not provided',
         country: formData.country || 'Not specified',
         tourName: tour?.name || 'Unknown Tour',
         groupSize: formData.groupSize || 'Not specified',
@@ -570,6 +567,8 @@ const TourDetails: React.FC = () => {
         preferredDate: '',
         message: ''
       });
+      setCountryQuery('');
+      setCountryPhoneCode('');
 
     } catch (error) {
       console.error('Error submitting form:', error);
@@ -1358,6 +1357,7 @@ const TourDetails: React.FC = () => {
                           onChange={(event) => {
                             const value = event.target.value;
                             setCountryQuery(value);
+                            setCountryPhoneCode('');
                             setFormData((prev) => ({ ...prev, country: '' }));
                             setActiveCountryIndex(0);
                             setShowCountrySuggestions(true);
@@ -1415,16 +1415,21 @@ const TourDetails: React.FC = () => {
                       {errors.country && <span style={{color: 'red', fontSize: '0.8rem'}}>{errors.country}</span>}
                     </div>
                     <div className="form-group">
-                      <label>Phone Number <span style={{color: 'black'}}>*</span></label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        placeholder="+94 77 123 4567"
-                        disabled={isSubmitting}
-                        style={{borderColor: errors.phone ? 'red' : ''}}
-                      />
+                      <label>WhatsApp Number <span style={{color: 'black'}}>*</span></label>
+                      <div className="phone-input-group">
+                        <span className="phone-country-code">
+                          {countryPhoneCode || 'Code'}
+                        </span>
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          placeholder="77 123 4567"
+                          disabled={isSubmitting || !countryPhoneCode}
+                          style={{borderColor: errors.phone ? 'red' : ''}}
+                        />
+                      </div>
                       {errors.phone && <span style={{color: 'red', fontSize: '0.8rem'}}>{errors.phone}</span>}
                     </div>
                   </div>

@@ -1457,6 +1457,36 @@ html {
   white-space: nowrap;
 }
 
+.phone-input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.phone-input-group .phone-country-code {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  border: 2px solid var(--light-gray);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--light-color);
+  color: var(--dark-color);
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.phone-input-group input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.phone-input-group input:disabled {
+  background: var(--light-color);
+  cursor: not-allowed;
+}
+
 .contact-additional-info h2 {
   font-size: 2.5rem;
   font-weight: 700;
