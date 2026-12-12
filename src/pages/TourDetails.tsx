@@ -783,48 +783,7 @@ const TourDetails: React.FC = () => {
         "First aid kit and emergency support",
         "Historical commentary"
       ],
-      itinerary: [
-        {
-          time: "6:30 AM",
-          activity: "Early start from base",
-          description: "Catch the best morning light"
-        },
-        {
-          time: "7:00 AM",
-          activity: "Ride to Lipton's Seat",
-          description: "Scenic route through tea estates"
-        },
-        {
-          time: "9:00 AM",
-          activity: "Reach Lipton's Seat",
-          description: "360° panoramic views"
-        },
-        {
-          time: "11:00 AM",
-          activity: "Tea estate tour",
-          description: "Learn about tea production"
-        },
-        {
-          time: "1:00 PM",
-          activity: "Picnic with a view",
-          description: "Lunch overlooking tea valleys"
-        },
-        {
-          time: "3:00 PM",
-          activity: "Tea factory visit",
-          description: "See tea processing in action"
-        },
-        {
-          time: "4:30 PM",
-          activity: "Return journey",
-          description: "Different route back"
-        },
-        {
-          time: "6:00 PM",
-          activity: "Tour completion",
-          description: "Return to base"
-        }
-      ],
+    
       whatToBring: [
         "Comfortable clothing and closed shoes",
         "Sunscreen and sunglasses",

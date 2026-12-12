@@ -120,7 +120,7 @@ const Home: React.FC = () => {
       date: "02 January 2025",
       rating: 5,
       text: "I love that Peak Pedals is all about sustainable travel. The e-bike was a game changer, and the fresh local lunch was such a nice touch. Highly recommend for anyone visiting Ella!",
-      image: "/public/assets/images/testimonials/test1.jpeg"
+      image: "https://i.ibb.co/prrND5zH/test1.jpg"
     },
     {
       name: "Samia12",
@@ -134,7 +134,7 @@ const Home: React.FC = () => {
       date: "12 February 2025",
       rating: 5,
       text: "Cycling up to Lipton's Seat with Peak Pedals was the highlight of my Sri Lanka trip. The views were unreal, the tea fields magical, and the e-bike made the climb smooth and fun.",
-      image: "/public/assets/images/testimonials/test3.jpeg"
+      image: "https://i.ibb.co/Gvw4ZxNZ/test3.jpg"
     }
   ];
 
