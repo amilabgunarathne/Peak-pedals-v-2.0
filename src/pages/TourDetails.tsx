@@ -809,33 +809,7 @@ const TourDetails: React.FC = () => {
       }
     },
     // Short tours data
-    '4': {
-      id: 4,
-      name: "Haputale",
-      duration: "2 Hours",
-      difficulty: "Easy",
-      price: "$20",
-      image: "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1200&h=600&fit=crop",
-      gallery: [
-        "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop",
-        "https://images.pexels.com/photos/1793035/pexels-photo-1793035.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop"
-      ],
-      rating: 4,
-      reviews: 45,
-      maxPeople: 4,
-      location: "Haputale Town",
-      description: "A quick exploration of Haputale town and surrounding areas. Perfect for those who want to get a taste of hill country life and local culture.",
-      highlights: ["Town exploration", "Local markets", "Quick adventure", "Cultural insights"],
-      includes: ["E-bike rental", "Helmet", "Guide"],
-     
-      whatToBring: ["Comfortable clothes", "Camera", "Water bottle"],
-      difficulty_details: {
-        level: "Easy",
-        fitness: "Minimal fitness required",
-        terrain: "Town roads and paths",
-        elevation: "Flat terrain mostly"
-      }
-    },
+
     '5': {
       id: 5,
       name: "Ohiya",
