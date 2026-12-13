@@ -1529,10 +1529,10 @@ const TourDetails: React.FC = () => {
 
               <div className="info-card">
                 <h3>Difficulty Level</h3>
-                <ul className="detail-list">
-                  <li><span>Fitness</span>{tour.difficulty_details.fitness}</li>
-                  <li><span>Terrain</span>{tour.difficulty_details.terrain}</li>
-                  <li><span>Elevation</span>{tour.difficulty_details.elevation}</li>
+                <ul className="detail-list detail-list-bullets detail-list-labeled">
+                  <li><span>Fitness</span><span>{tour.difficulty_details.fitness}</span></li>
+                  <li><span>Terrain</span><span>{tour.difficulty_details.terrain}</span></li>
+                  <li><span>Elevation</span><span>{tour.difficulty_details.elevation}</span></li>
                 </ul>
               </div>
 

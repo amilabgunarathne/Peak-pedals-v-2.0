@@ -1550,11 +1550,17 @@ html {
   gap: 0.65rem;
   color: var(--gray);
   line-height: 1.5;
+  min-width: 0;
+}
+
+.detail-list li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .detail-list-ticks svg {
   flex-shrink: 0;
-  margin-top: 0.2rem;
+  margin-top: 0.18rem;
   color: var(--primary-color);
 }
 
@@ -1568,12 +1574,9 @@ html {
   background: var(--primary-color);
 }
 
-.detail-list li > span:first-child {
+.detail-list-labeled li > span:first-child {
+  flex: 0 0 78px;
   color: var(--dark-color);
-}
-
-.detail-list:not(.detail-list-ticks):not(.detail-list-bullets) li > span:first-child {
-  min-width: 78px;
   font-weight: 600;
 }
 
