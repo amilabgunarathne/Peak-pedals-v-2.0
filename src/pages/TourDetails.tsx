@@ -898,7 +898,7 @@ const TourDetails: React.FC = () => {
         <h1>Picnic Currently Unavailable</h1>
      
         <Link to="/tours" className="btn btn-primary">
-          View Available Tours
+          View Available Picnics
         </Link>
       </div>
     );
@@ -907,7 +907,7 @@ const TourDetails: React.FC = () => {
   if (loading && !spreadsheetTour) {
     return (
       <div style={{ paddingTop: '80px', textAlign: 'center', padding: '4rem 2rem' }}>
-        <h1>Loading tour...</h1>
+        <h1>Loading picnic...</h1>
       </div>
     );
   }
