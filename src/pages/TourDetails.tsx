@@ -895,8 +895,8 @@ const TourDetails: React.FC = () => {
   if (spreadsheetTour && !spreadsheetTour.available) {
     return (
       <div style={{ paddingTop: '80px', textAlign: 'center', padding: '4rem 2rem' }}>
-        <h1>Tour Currently Unavailable</h1>
-        <p>This tour is not currently available. Please view our other picnics.</p>
+        <h1>Picnic Currently Unavailable</h1>
+     
         <Link to="/tours" className="btn btn-primary">
           View Available Tours
         </Link>
@@ -915,10 +915,10 @@ const TourDetails: React.FC = () => {
   if (!spreadsheetTour && !fallbackTour) {
     return (
       <div style={{ paddingTop: '80px', textAlign: 'center', padding: '4rem 2rem' }}>
-        <h1>Tour Not Found</h1>
-        <p>The tour you're looking for doesn't exist.</p>
+        <h1>Picnic Not Found</h1>
+        <p>The picnic you're looking for doesn't exist.</p>
         <Link to="/tours" className="btn btn-primary">
-          View All Tours
+          View All Picnics
         </Link>
       </div>
     );
