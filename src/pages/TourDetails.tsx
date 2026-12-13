@@ -1577,7 +1577,7 @@ const TourDetails: React.FC = () => {
         <section className="section features">
           <div className="container">
             <div className="section-title">
-              <h2 className="fade-in">Tour Gallery</h2>
+              <h2 className="fade-in">Picnic Gallery</h2>
             </div>
             
             <div className="gallery-grid">
